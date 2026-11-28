@@ -94,7 +94,7 @@ Combina escaneo documental de alta precisión, fotografía interactiva 360° (mu
 * **Cédulas Físicas con QR:** Generación de etiquetas imprimibles para salas de museo con código QR que enlaza al expediente digital de la obra.
 
 ### 🔘 6. Modo Visitante (Escaneo Ultrarrápido de Cédulas QR)
-* Botón central destacado en la barra de navegación que activa **Google Play Services Code Scanner** para leer cédulas en sala sin solicitar permisos invasivos de cámara, desplegando el expediente completo de la pieza y su modelo 3D en milisegundos.
+* Botón central destacado en la barra de navegación que activa **Google Play Services Code Scanner** para leer cédulas en sala sin solicitar permisos invasivos de cámara, desplegando el expediente completo de la pieza y su modelo 3D.
 
 ### 🌐 7. Explorador de Repositorios Abiertos
 * Integración viva con la API de Acceso Abierto de **The Metropolitan Museum of Art (The Met)** y **Wikimedia Commons**.
@@ -228,8 +228,7 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 * 📦 **Descarga Directa del APK (Release Oficial v1.2.1):**  
   [Descargar GLAMScanner APK Release](https://github.com/danny797/GLAMScanner/releases/latest)
-* 📑 **Bases del Reto 6 CLISI CoAfina:**  
-  *«Del cajón del museo a los datos abiertos»*
+
 
 ---
 
@@ -237,8 +236,8 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 Proyecto desarrollado con orgullo para el **Hackathon CoAfina 2026**:
 
-*  **Daniel Rodríguez**
-*  **Patricia Rosales**
+*  **Daniel Rodríguez (UCV)**
+*  **Patricia Rosales (UCV)**
 *  **Yariana Orozco**
 
 ---
