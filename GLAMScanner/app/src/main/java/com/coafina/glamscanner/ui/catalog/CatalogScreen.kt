@@ -34,17 +34,24 @@ import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
 import com.coafina.glamscanner.BuildConfig
 import com.coafina.glamscanner.R
+import com.coafina.glamscanner.data.local.UserPreferences
 import com.coafina.glamscanner.data.model.ArtPiece
 import com.coafina.glamscanner.data.model.ArtPieceType
 import com.coafina.glamscanner.data.remote.AppUpdateInfo
 import com.coafina.glamscanner.data.remote.UpdateChecker
 import com.coafina.glamscanner.data.wikimedia.WikimediaFormatter
+import androidx.compose.foundation.lazy.grid.itemsIndexed
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import com.coafina.glamscanner.ui.tour.TourTargets
+import com.coafina.glamscanner.ui.tour.tourTarget
 import com.coafina.glamscanner.ui.dialogs.ArtPieceDetailDialog
 import com.coafina.glamscanner.ui.dialogs.ImageViewerDialog
 import com.coafina.glamscanner.ui.dialogs.UpdateAvailableDialog
 import com.coafina.glamscanner.ui.dialogs.MuseumLabelDialog
+import com.coafina.glamscanner.ui.dialogs.OnboardingTourDialog
 import com.coafina.glamscanner.ui.dialogs.PlatformUploadDialog
 import com.coafina.glamscanner.ui.dialogs.WikimediaExportDialog
+import com.coafina.glamscanner.ui.help.HelpCenterDialog
 import java.io.File
 
 enum class CatalogTab(val title: String, val icon: ImageVector) {
@@ -66,9 +73,11 @@ fun CatalogScreen(
     onDeletePiece: (String) -> Unit,
     onScanQrClick: () -> Unit = {},
     onSettingsClick: () -> Unit = {},
-    onSaveArtwork: (ArtPiece) -> Unit = {}
+    onSaveArtwork: (ArtPiece) -> Unit = {},
+    onRestartTour: () -> Unit = {}
 ) {
     val context = LocalContext.current
+    val prefs = remember { UserPreferences(context) }
     var selectedCatalogTab by remember { mutableStateOf(CatalogTab.LOCAL_SCANS) }
     var searchQuery by remember { mutableStateOf("") }
     var selectedCategoryFilter by remember { mutableStateOf<String?>(null) }
@@ -81,6 +90,7 @@ fun CatalogScreen(
     var pieceForDetail by remember { mutableStateOf<ArtPiece?>(null) }
     var pieceToDelete by remember { mutableStateOf<ArtPiece?>(null) }
     var showInfoDialog by remember { mutableStateOf(false) }
+    var showHelpDialog by remember { mutableStateOf(false) }
     var updateInfoForDialog by remember { mutableStateOf<AppUpdateInfo?>(null) }
 
     LaunchedEffect(Unit) {
@@ -166,8 +176,23 @@ fun CatalogScreen(
                     }
                 },
                 actions = {
+                    // Biblioteca de Ayuda y FAQ
+                    IconButton(
+                        onClick = { showHelpDialog = true },
+                        modifier = Modifier.tourTarget(TourTargets.TOP_HELP)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.HelpOutline,
+                            contentDescription = "Guía & FAQ",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
                     // Ajustes de la App
-                    IconButton(onClick = onSettingsClick) {
+                    IconButton(
+                        onClick = onSettingsClick,
+                        modifier = Modifier.tourTarget(TourTargets.TOP_SETTINGS)
+                    ) {
                         Icon(
                             imageVector = Icons.Default.Settings,
                             contentDescription = "Ajustes",
@@ -516,9 +541,10 @@ fun CatalogScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier.fillMaxSize()
                 ) {
-                    items(filteredPieces, key = { it.id }) { piece ->
+                    itemsIndexed(filteredPieces, key = { _, piece -> piece.id }) { index, piece ->
                         ArtPieceCard(
                             piece = piece,
+                            isFirstCard = index == 0,
                             onClick = { pieceForDetail = piece },
                             onDetailClick = { pieceForDetail = piece },
                             onViewImageClick = { pieceForImageViewer = Pair(piece, 0) },
@@ -561,6 +587,13 @@ fun CatalogScreen(
             onUploadClick = if (!piece.isExternalCollection) {
                 {
                     pieceForUpload = piece
+                }
+            } else null,
+            onDeleteClick = if (!piece.isExternalCollection) {
+                {
+                    val toDelete = piece
+                    pieceForDetail = null
+                    pieceToDelete = toDelete
                 }
             } else null,
             onSaveToCatalog = if (!isAlreadyInCatalog) {
@@ -796,6 +829,16 @@ fun CatalogScreen(
             onDismiss = { updateInfoForDialog = null }
         )
     }
+
+    if (showHelpDialog) {
+        HelpCenterDialog(
+            onDismiss = { showHelpDialog = false },
+            onRestartTour = {
+                showHelpDialog = false
+                onRestartTour()
+            }
+        )
+    }
 }
 
 @Composable
@@ -847,6 +890,7 @@ private fun TeamMemberRow(name: String, role: String? = null) {
 @Composable
 fun ArtPieceCard(
     piece: ArtPiece,
+    isFirstCard: Boolean = false,
     onClick: () -> Unit,
     onDetailClick: () -> Unit,
     onViewImageClick: () -> Unit,
@@ -1050,53 +1094,49 @@ fun ArtPieceCard(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
-                        IconButton(onClick = onDetailClick, modifier = Modifier.size(32.dp)) {
-                            Icon(
-                                Icons.Default.Description,
-                                contentDescription = "Ver Ficha Técnica",
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        }
-
-                        if (!piece.isExternalCollection && onEditClick != null) {
-                            IconButton(onClick = onEditClick, modifier = Modifier.size(32.dp)) {
-                                Icon(
-                                    Icons.Default.Edit,
-                                    contentDescription = "Editar Ficha",
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp)
-                                )
-                            }
-                        }
+                    IconButton(
+                        onClick = onDetailClick,
+                        modifier = Modifier
+                            .size(32.dp)
+                            .then(if (isFirstCard) Modifier.tourTarget(TourTargets.CATALOG_CARD) else Modifier)
+                    ) {
+                        Icon(
+                            Icons.Default.Description,
+                            contentDescription = "Ver Ficha Técnica",
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(19.dp)
+                        )
                     }
 
-                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        modifier = if (isFirstCard) Modifier.tourTarget(TourTargets.CATALOG_CARD_ACTIONS) else Modifier
+                    ) {
                         IconButton(onClick = onMuseumLabelClick, modifier = Modifier.size(32.dp)) {
                             Icon(
                                 Icons.Default.QrCode2,
                                 contentDescription = "Cédula de Sala con QR",
                                 tint = MaterialTheme.colorScheme.secondary,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(19.dp)
                             )
                         }
 
                         IconButton(onClick = onUploadClick, modifier = Modifier.size(32.dp)) {
                             Icon(
                                 Icons.Default.CloudUpload,
-                                contentDescription = "Subir",
+                                contentDescription = "Subir a Wikimedia",
                                 tint = if (piece.isSyncedWithWikimedia) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(18.dp)
+                                modifier = Modifier.size(19.dp)
                             )
                         }
 
-                        IconButton(onClick = onWikitextClick, modifier = Modifier.size(32.dp)) {
-                            Icon(Icons.Default.Code, contentDescription = "Wikimedia", modifier = Modifier.size(18.dp))
-                        }
-
                         IconButton(onClick = onDeleteClick, modifier = Modifier.size(32.dp)) {
-                            Icon(Icons.Default.DeleteOutline, contentDescription = "Borrar", modifier = Modifier.size(18.dp))
+                            Icon(
+                                Icons.Default.DeleteOutline,
+                                contentDescription = "Eliminar del catálogo",
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(19.dp)
+                            )
                         }
                     }
                 }

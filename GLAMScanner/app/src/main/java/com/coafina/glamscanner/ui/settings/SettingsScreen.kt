@@ -28,13 +28,18 @@ import com.coafina.glamscanner.data.local.UserPreferences
 import com.coafina.glamscanner.data.model.LicenseType
 import com.coafina.glamscanner.data.remote.AppUpdateInfo
 import com.coafina.glamscanner.data.remote.UpdateChecker
+import com.coafina.glamscanner.ui.dialogs.OnboardingTourDialog
 import com.coafina.glamscanner.ui.dialogs.UpdateAvailableDialog
 import com.coafina.glamscanner.ui.dialogs.WikimediaBotTutorialDialog
+import com.coafina.glamscanner.ui.help.HelpCenterDialog
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(onBack: (() -> Unit)? = null) {
+fun SettingsScreen(
+    onBack: (() -> Unit)? = null,
+    onRestartTour: (() -> Unit)? = null
+) {
     val context = LocalContext.current
     val prefs = remember { UserPreferences(context) }
 
@@ -55,6 +60,8 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
     val coroutineScope = rememberCoroutineScope()
     var isCheckingUpdate by remember { mutableStateOf(false) }
     var updateInfoForDialog by remember { mutableStateOf<AppUpdateInfo?>(null) }
+    var showHelpCenter by remember { mutableStateOf(false) }
+    var showTour by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -380,7 +387,64 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
                 }
             }
 
-            // SECCIÓN 4: Sistema y Actualizaciones
+            // SECCIÓN 4: Ayuda, Guía & FAQ
+            SettingsSectionHeader(title = "BIBLIOTECA DE AYUDA & TOUR", icon = Icons.Default.HelpOutline)
+
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(
+                        text = "¿Dudas sobre cómo escanear o publicar?",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Consulta la guía rápida sobre ángulos de captura, la regla de los 45° para 3D, cómo borrar las obras de muestra o configurar contraseñas de bot.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = { showHelpCenter = true },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.Default.MenuBook, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Abrir FAQ")
+                        }
+
+                        OutlinedButton(
+                            onClick = {
+                                if (onRestartTour != null) {
+                                    onRestartTour()
+                                } else {
+                                    showTour = true
+                                }
+                            },
+                            modifier = Modifier.weight(1f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Icon(Icons.Default.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
+                            Text("Ver Tour")
+                        }
+                    }
+                }
+            }
+
+            // SECCIÓN 5: Sistema y Actualizaciones
             SettingsSectionHeader(title = "SISTEMA & ACTUALIZACIONES", icon = Icons.Default.SystemUpdate)
 
             Card(
@@ -512,6 +576,26 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
         UpdateAvailableDialog(
             updateInfo = updateInfo,
             onDismiss = { updateInfoForDialog = null }
+        )
+    }
+
+    if (showHelpCenter) {
+        HelpCenterDialog(
+            onDismiss = { showHelpCenter = false },
+            onRestartTour = {
+                showHelpCenter = false
+                if (onRestartTour != null) {
+                    onRestartTour()
+                } else {
+                    showTour = true
+                }
+            }
+        )
+    }
+
+    if (showTour) {
+        OnboardingTourDialog(
+            onDismiss = { showTour = false }
         )
     }
 }

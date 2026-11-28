@@ -41,7 +41,8 @@ fun ArtPieceDetailDialog(
     onView3D: (() -> Unit)? = null,
     onMuseumLabelClick: () -> Unit,
     onUploadClick: (() -> Unit)? = null,
-    onSaveToCatalog: (() -> Unit)? = null
+    onSaveToCatalog: (() -> Unit)? = null,
+    onDeleteClick: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     var selectedImageIndex by remember { mutableStateOf(0) }
@@ -71,6 +72,7 @@ fun ArtPieceDetailDialog(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Row(
+                        modifier = Modifier.weight(1f),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
@@ -98,13 +100,24 @@ fun ArtPieceDetailDialog(
                             Text(
                                 text = if (artPiece.isExternalCollection) "Acervo Abierto Oficial" else "Digitalización Local • CLISI",
                                 style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.primary
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                         }
                     }
 
-                    IconButton(onClick = onDismiss) {
-                        Icon(Icons.Default.Close, contentDescription = "Cerrar")
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        if (onDeleteClick != null) {
+                            IconButton(onClick = onDeleteClick) {
+                                Icon(
+                                    imageVector = Icons.Default.DeleteOutline,
+                                    contentDescription = "Eliminar Obra",
+                                    tint = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Default.Close, contentDescription = "Cerrar")
+                        }
                     }
                 }
 
@@ -450,6 +463,23 @@ fun ArtPieceDetailDialog(
                             Spacer(modifier = Modifier.width(6.dp))
                             Text("Editar", maxLines = 1)
                         }
+                    }
+                }
+
+                // Botón de Eliminación Destacado (Para obras locales)
+                if (!artPiece.isExternalCollection && onDeleteClick != null) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    OutlinedButton(
+                        onClick = onDeleteClick,
+                        shape = RoundedCornerShape(12.dp),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.error.copy(alpha = 0.5f)),
+                        modifier = Modifier.fillMaxWidth(),
+                        contentPadding = PaddingValues(vertical = 10.dp)
+                    ) {
+                        Icon(Icons.Default.DeleteOutline, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Eliminar esta Obra del Catálogo", fontWeight = FontWeight.SemiBold)
                     }
                 }
             }

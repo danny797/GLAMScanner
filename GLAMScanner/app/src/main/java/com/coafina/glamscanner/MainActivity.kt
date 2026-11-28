@@ -30,6 +30,7 @@ import com.coafina.glamscanner.ui.metadata.MetadataEditScreen
 import com.coafina.glamscanner.ui.scanhub.ScanHubScreen
 import com.coafina.glamscanner.ui.settings.SettingsScreen
 import com.coafina.glamscanner.ui.theme.GLAMScannerTheme
+import com.coafina.glamscanner.ui.tour.*
 import com.coafina.glamscanner.ui.viewer3d.Model3DViewerScreen
 import com.coafina.glamscanner.utils.FileUtils
 import com.coafina.glamscanner.utils.MuseumQRScanner
@@ -131,6 +132,22 @@ fun GLAMApp(
     var selectedTab by remember { mutableStateOf(MainNavTab.CATALOG) }
     var pieceForWikitextFromViewer by remember { mutableStateOf<ArtPiece?>(null) }
     var qrScannedPiece by remember { mutableStateOf<ArtPiece?>(null) }
+
+    // Controlador del Tour Interactivo (Spotlight guiado en pantalla)
+    val tourState = rememberInteractiveTourState(initialActive = !prefs.hasCompletedOnboarding)
+
+    LaunchedEffect(tourState.currentStepIndex, tourState.isTourActive) {
+        if (tourState.isTourActive) {
+            tourState.currentStep?.let { step ->
+                if (currentScreen !is Screen.Main) {
+                    currentScreen = Screen.Main(step.requiredTab)
+                }
+                if (selectedTab != step.requiredTab) {
+                    selectedTab = step.requiredTab
+                }
+            }
+        }
+    }
 
     // Interceptar botón atrás físico para regresar al catálogo en lugar de salir de la aplicación
     BackHandler(enabled = currentScreen !is Screen.Main || selectedTab != MainNavTab.CATALOG) {
@@ -242,180 +259,194 @@ fun GLAMApp(
         }
     }
 
-    when (val screen = currentScreen) {
-        is Screen.Main -> {
-            Scaffold(
-                contentWindowInsets = WindowInsets(0, 0, 0, 0),
-                bottomBar = {
-                    NavigationBar(
-                        modifier = Modifier.fillMaxWidth(),
-                        containerColor = MaterialTheme.colorScheme.background,
-                        tonalElevation = 0.dp
-                    ) {
-                        // 1. Catálogo
-                        NavigationBarItem(
-                            selected = selectedTab == MainNavTab.CATALOG,
-                            onClick = { selectedTab = MainNavTab.CATALOG },
-                            icon = { Icon(MainNavTab.CATALOG.icon, contentDescription = MainNavTab.CATALOG.label) },
-                            label = {
-                                Text(
-                                    text = MainNavTab.CATALOG.label,
-                                    fontWeight = if (selectedTab == MainNavTab.CATALOG) FontWeight.Bold else FontWeight.Normal
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                            )
-                        )
-
-                        // 2. Explorar
-                        NavigationBarItem(
-                            selected = selectedTab == MainNavTab.EXPLORE,
-                            onClick = { selectedTab = MainNavTab.EXPLORE },
-                            icon = { Icon(MainNavTab.EXPLORE.icon, contentDescription = MainNavTab.EXPLORE.label) },
-                            label = {
-                                Text(
-                                    text = MainNavTab.EXPLORE.label,
-                                    fontWeight = if (selectedTab == MainNavTab.EXPLORE) FontWeight.Bold else FontWeight.Normal
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                            )
-                        )
-
-                        // 3. Botón Central Destacado: Escanear Cédula QR (Modo Visitante)
-                        Box(
-                            modifier = Modifier.weight(1f),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Surface(
-                                onClick = triggerQrScan,
-                                shape = CircleShape,
-                                color = MaterialTheme.colorScheme.primary,
-                                shadowElevation = 4.dp,
-                                modifier = Modifier.size(52.dp)
+    CompositionLocalProvider(LocalTourState provides tourState) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            when (val screen = currentScreen) {
+                is Screen.Main -> {
+                    Scaffold(
+                        contentWindowInsets = WindowInsets(0, 0, 0, 0),
+                        bottomBar = {
+                            NavigationBar(
+                                modifier = Modifier.fillMaxWidth(),
+                                containerColor = MaterialTheme.colorScheme.background,
+                                tonalElevation = 0.dp
                             ) {
+                                // 1. Catálogo
+                                NavigationBarItem(
+                                    selected = selectedTab == MainNavTab.CATALOG,
+                                    onClick = { selectedTab = MainNavTab.CATALOG },
+                                    icon = { Icon(MainNavTab.CATALOG.icon, contentDescription = MainNavTab.CATALOG.label) },
+                                    label = {
+                                        Text(
+                                            text = MainNavTab.CATALOG.label,
+                                            fontWeight = if (selectedTab == MainNavTab.CATALOG) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                                    )
+                                )
+
+                                // 2. Explorar
+                                NavigationBarItem(
+                                    modifier = Modifier.tourTarget(TourTargets.NAV_EXPLORE),
+                                    selected = selectedTab == MainNavTab.EXPLORE,
+                                    onClick = { selectedTab = MainNavTab.EXPLORE },
+                                    icon = { Icon(MainNavTab.EXPLORE.icon, contentDescription = MainNavTab.EXPLORE.label) },
+                                    label = {
+                                        Text(
+                                            text = MainNavTab.EXPLORE.label,
+                                            fontWeight = if (selectedTab == MainNavTab.EXPLORE) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                                    )
+                                )
+
+                                // 3. Botón Central Destacado: Escanear Cédula QR (Modo Visitante)
                                 Box(
-                                    contentAlignment = Alignment.Center,
-                                    modifier = Modifier.fillMaxSize()
+                                    modifier = Modifier.weight(1f),
+                                    contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.QrCodeScanner,
-                                        contentDescription = "Escanear Cédula QR",
-                                        tint = MaterialTheme.colorScheme.onPrimary,
-                                        modifier = Modifier.size(26.dp)
+                                    Surface(
+                                        onClick = triggerQrScan,
+                                        shape = CircleShape,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        shadowElevation = 4.dp,
+                                        modifier = Modifier
+                                            .size(52.dp)
+                                            .tourTarget(TourTargets.NAV_QR_SCANNER)
+                                    ) {
+                                        Box(
+                                            contentAlignment = Alignment.Center,
+                                            modifier = Modifier.fillMaxSize()
+                                        ) {
+                                            Icon(
+                                                imageVector = Icons.Default.QrCodeScanner,
+                                                contentDescription = "Escanear Cédula QR",
+                                                tint = MaterialTheme.colorScheme.onPrimary,
+                                                modifier = Modifier.size(26.dp)
+                                            )
+                                        }
+                                    }
+                                }
+
+                                // 4. Digitalizar
+                                NavigationBarItem(
+                                    modifier = Modifier.tourTarget(TourTargets.NAV_SCAN),
+                                    selected = selectedTab == MainNavTab.SCAN,
+                                    onClick = { selectedTab = MainNavTab.SCAN },
+                                    icon = { Icon(MainNavTab.SCAN.icon, contentDescription = MainNavTab.SCAN.label) },
+                                    label = {
+                                        Text(
+                                            text = MainNavTab.SCAN.label,
+                                            fontWeight = if (selectedTab == MainNavTab.SCAN) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                                    )
+                                )
+
+                                // 5. Exportar
+                                NavigationBarItem(
+                                    modifier = Modifier.tourTarget(TourTargets.NAV_EXPORT),
+                                    selected = selectedTab == MainNavTab.EXPORT,
+                                    onClick = { selectedTab = MainNavTab.EXPORT },
+                                    icon = { Icon(MainNavTab.EXPORT.icon, contentDescription = MainNavTab.EXPORT.label) },
+                                    label = {
+                                        Text(
+                                            text = MainNavTab.EXPORT.label,
+                                            fontWeight = if (selectedTab == MainNavTab.EXPORT) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                                    )
+                                )
+                            }
+                        }
+                    ) { padding ->
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(bottom = padding.calculateBottomPadding())
+                        ) {
+                            when (selectedTab) {
+                                MainNavTab.CATALOG -> {
+                                    CatalogScreen(
+                                        pieces = pieces,
+                                        availableCategories = categories,
+                                        onScan2DClick = { start2DScan() },
+                                        onScan3DClick = { currentScreen = Screen.Capture3D },
+                                        onSelectPiece = { piece ->
+                                            currentScreen = Screen.MetadataEdit(piece, isNew = false)
+                                        },
+                                        onView3D = { piece ->
+                                            currentScreen = Screen.View3D(piece)
+                                        },
+                                        onUpdatePiece = { updated ->
+                                            repository.updatePiece(updated)
+                                        },
+                                        onDeletePiece = { id ->
+                                            repository.deletePiece(id)
+                                            Toast.makeText(context, "Obra eliminada", Toast.LENGTH_SHORT).show()
+                                        },
+                                        onScanQrClick = triggerQrScan,
+                                        onSettingsClick = { currentScreen = Screen.Settings },
+                                        onSaveArtwork = { p -> repository.addPiece(p) },
+                                        onRestartTour = { tourState.startTour() }
+                                    )
+                                }
+
+                                MainNavTab.EXPLORE -> {
+                                    ExploreMuseumsScreen(
+                                        existingPieces = pieces,
+                                        onSaveToLocalCatalog = { newPiece ->
+                                            repository.addPiece(newPiece)
+                                        }
+                                    )
+                                }
+
+                                MainNavTab.SCAN -> {
+                                    ScanHubScreen(
+                                        onScan2DClick = { start2DScan() },
+                                        onScan3DClick = { currentScreen = Screen.Capture3D },
+                                        onImportGalleryClick = { galleryFallbackLauncher.launch("image/*") },
+                                        onScanQrClick = triggerQrScan
+                                    )
+                                }
+
+                                MainNavTab.EXPORT -> {
+                                    ExportArchiveScreen(
+                                        pieces = pieces
                                     )
                                 }
                             }
                         }
-
-                        // 4. Digitalizar
-                        NavigationBarItem(
-                            selected = selectedTab == MainNavTab.SCAN,
-                            onClick = { selectedTab = MainNavTab.SCAN },
-                            icon = { Icon(MainNavTab.SCAN.icon, contentDescription = MainNavTab.SCAN.label) },
-                            label = {
-                                Text(
-                                    text = MainNavTab.SCAN.label,
-                                    fontWeight = if (selectedTab == MainNavTab.SCAN) FontWeight.Bold else FontWeight.Normal
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                            )
-                        )
-
-                        // 5. Exportar
-                        NavigationBarItem(
-                            selected = selectedTab == MainNavTab.EXPORT,
-                            onClick = { selectedTab = MainNavTab.EXPORT },
-                            icon = { Icon(MainNavTab.EXPORT.icon, contentDescription = MainNavTab.EXPORT.label) },
-                            label = {
-                                Text(
-                                    text = MainNavTab.EXPORT.label,
-                                    fontWeight = if (selectedTab == MainNavTab.EXPORT) FontWeight.Bold else FontWeight.Normal
-                                )
-                            },
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.primary,
-                                selectedTextColor = MaterialTheme.colorScheme.primary,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer
-                            )
-                        )
                     }
                 }
-            ) { padding ->
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(bottom = padding.calculateBottomPadding())
-                ) {
-                    when (selectedTab) {
-                        MainNavTab.CATALOG -> {
-                            CatalogScreen(
-                                pieces = pieces,
-                                availableCategories = categories,
-                                onScan2DClick = { start2DScan() },
-                                onScan3DClick = { currentScreen = Screen.Capture3D },
-                                onSelectPiece = { piece ->
-                                    currentScreen = Screen.MetadataEdit(piece, isNew = false)
-                                },
-                                onView3D = { piece ->
-                                    currentScreen = Screen.View3D(piece)
-                                },
-                                onUpdatePiece = { updated ->
-                                    repository.updatePiece(updated)
-                                },
-                                onDeletePiece = { id ->
-                                    repository.deletePiece(id)
-                                    Toast.makeText(context, "Obra eliminada", Toast.LENGTH_SHORT).show()
-                                },
-                                onScanQrClick = triggerQrScan,
-                                onSettingsClick = { currentScreen = Screen.Settings },
-                                onSaveArtwork = { p -> repository.addPiece(p) }
-                            )
-                        }
 
-                        MainNavTab.EXPLORE -> {
-                            ExploreMuseumsScreen(
-                                existingPieces = pieces,
-                                onSaveToLocalCatalog = { newPiece ->
-                                    repository.addPiece(newPiece)
-                                }
-                            )
+                is Screen.Settings -> {
+                    SettingsScreen(
+                        onBack = { currentScreen = Screen.Main(selectedTab) },
+                        onRestartTour = {
+                            currentScreen = Screen.Main(MainNavTab.CATALOG)
+                            tourState.startTour()
                         }
-
-                        MainNavTab.SCAN -> {
-                            ScanHubScreen(
-                                onScan2DClick = { start2DScan() },
-                                onScan3DClick = { currentScreen = Screen.Capture3D },
-                                onImportGalleryClick = { galleryFallbackLauncher.launch("image/*") },
-                                onScanQrClick = triggerQrScan
-                            )
-                        }
-
-                        MainNavTab.EXPORT -> {
-                            ExportArchiveScreen(
-                                pieces = pieces
-                            )
-                        }
-                    }
+                    )
                 }
-            }
-        }
 
-        is Screen.Settings -> {
-            SettingsScreen(onBack = { currentScreen = Screen.Main(selectedTab) })
-        }
-
-        is Screen.MetadataEdit -> {
+                is Screen.MetadataEdit -> {
             MetadataEditScreen(
                 initialPiece = screen.piece,
                 availableCategories = categories,
@@ -470,31 +501,44 @@ fun GLAMApp(
         )
     }
 
-    qrScannedPiece?.let { piece ->
-        val isAlreadyInCatalog = pieces.any { it.id == piece.id }
-        ArtPieceDetailDialog(
-            artPiece = piece,
-            onDismiss = { qrScannedPiece = null },
-            onEditClick = if (!piece.isExternalCollection) {
-                {
-                    qrScannedPiece = null
-                    currentScreen = Screen.MetadataEdit(piece, isNew = false)
-                }
-            } else null,
-            onViewImage = { _ -> },
-            onView3D = if (piece.type == ArtPieceType.THREE_DIMENSIONAL) {
-                {
-                    qrScannedPiece = null
-                    currentScreen = Screen.View3D(piece)
-                }
-            } else null,
-            onMuseumLabelClick = {},
-            onSaveToCatalog = if (!isAlreadyInCatalog) {
-                {
-                    repository.addPiece(piece)
-                    Toast.makeText(context, "Obra guardada en tu catálogo", Toast.LENGTH_SHORT).show()
-                }
-            } else null
-        )
+            qrScannedPiece?.let { piece ->
+                val isAlreadyInCatalog = pieces.any { it.id == piece.id }
+                ArtPieceDetailDialog(
+                    artPiece = piece,
+                    onDismiss = { qrScannedPiece = null },
+                    onEditClick = if (!piece.isExternalCollection) {
+                        {
+                            qrScannedPiece = null
+                            currentScreen = Screen.MetadataEdit(piece, isNew = false)
+                        }
+                    } else null,
+                    onViewImage = { _ -> },
+                    onView3D = if (piece.type == ArtPieceType.THREE_DIMENSIONAL) {
+                        {
+                            qrScannedPiece = null
+                            currentScreen = Screen.View3D(piece)
+                        }
+                    } else null,
+                    onMuseumLabelClick = {},
+                    onSaveToCatalog = if (!isAlreadyInCatalog) {
+                        {
+                            repository.addPiece(piece)
+                            Toast.makeText(context, "Obra guardada en tu catálogo", Toast.LENGTH_SHORT).show()
+                        }
+                    } else null
+                )
+            }
+
+            // Capa Spotlight interactiva del Tour
+            if (tourState.isTourActive && currentScreen is Screen.Main) {
+                SpotlightTourOverlay(
+                    tourState = tourState,
+                    onDismiss = {
+                        prefs.hasCompletedOnboarding = true
+                        selectedTab = MainNavTab.CATALOG
+                    }
+                )
+            }
+        }
     }
 }

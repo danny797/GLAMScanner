@@ -54,6 +54,11 @@ class UserPreferences(context: Context) {
         get() = prefs.getString(KEY_TRIPO_KEY, "") ?: ""
         set(value) = prefs.edit().putString(KEY_TRIPO_KEY, value.trim()).apply()
 
+    // Tour de Bienvenida (Onboarding inicial)
+    var hasCompletedOnboarding: Boolean
+        get() = prefs.getBoolean(KEY_HAS_COMPLETED_ONBOARDING, false)
+        set(value) = prefs.edit().putBoolean(KEY_HAS_COMPLETED_ONBOARDING, value).apply()
+
     fun clearCredentials() {
         prefs.edit().remove(KEY_WIKI_USER).remove(KEY_WIKI_PASS).apply()
     }
@@ -66,6 +71,7 @@ class UserPreferences(context: Context) {
         private const val KEY_AUTO_REMOVE_BG = "auto_remove_bg"
         private const val KEY_CSV_DELIMITER = "csv_delimiter"
         private const val KEY_TRIPO_KEY = "tripo_api_key"
+        private const val KEY_HAS_COMPLETED_ONBOARDING = "has_completed_onboarding"
 
         private const val KEY_WIKI_USER = "wiki_username"
         private const val KEY_WIKI_PASS = "wiki_bot_password"
