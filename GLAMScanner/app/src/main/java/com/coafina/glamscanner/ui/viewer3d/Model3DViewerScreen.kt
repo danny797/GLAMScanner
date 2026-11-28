@@ -59,23 +59,27 @@ fun Model3DViewerScreen(
 ) {
     val context = LocalContext.current
 
-    val modelUrl = remember(artPiece) {
-        if (!artPiece.localModelPath.isNullOrBlank()) {
+    val hasGlbModel = remember(artPiece) {
+        (!artPiece.localModelPath.isNullOrBlank() && File(artPiece.localModelPath).exists()) ||
+        (!artPiece.remoteModelUrl.isNullOrBlank() && 
+            (artPiece.remoteModelUrl.endsWith(".glb", ignoreCase = true) || artPiece.remoteModelUrl.endsWith(".gltf", ignoreCase = true)))
+    }
+
+    val modelUrl = remember(artPiece, hasGlbModel) {
+        if (!hasGlbModel) {
+            null
+        } else if (!artPiece.localModelPath.isNullOrBlank()) {
             val file = File(artPiece.localModelPath)
             if (file.exists()) {
                 "https://appassets.androidplatform.net/storage/models/${file.name}"
-            } else {
-                "https://appassets.androidplatform.net/assets/models/heritage_belvedere.glb"
-            }
+            } else null
         } else if (!artPiece.remoteModelUrl.isNullOrBlank()) {
             artPiece.remoteModelUrl
-        } else {
-            "https://appassets.androidplatform.net/assets/models/heritage_belvedere.glb"
-        }
+        } else null
     }
 
     val encodedModelUrl = remember(modelUrl) {
-        URLEncoder.encode(modelUrl, StandardCharsets.UTF_8.toString())
+        modelUrl?.let { URLEncoder.encode(it, StandardCharsets.UTF_8.toString()) }
     }
 
     var isPageLoading by remember { mutableStateOf(false) }
@@ -105,13 +109,12 @@ fun Model3DViewerScreen(
         artPiece.technique.contains("Demostración", ignoreCase = true)
     }
 
-    val hasGlbModel = !artPiece.localModelPath.isNullOrBlank() || !artPiece.remoteModelUrl.isNullOrBlank()
     val has360Images = artPiece.allImages.size >= 2
     val isTurntableTechnique = artPiece.technique.contains("360", ignoreCase = true) ||
                               artPiece.technique.contains("Turntable", ignoreCase = true)
 
-    var currentViewMode by remember(artPiece) {
-        mutableStateOf(if (isTurntableTechnique && has360Images) "360" else if (hasGlbModel) "3D" else "360")
+    var currentViewMode by remember(artPiece, hasGlbModel) {
+        mutableStateOf(if (hasGlbModel && !isTurntableTechnique) "3D" else "360")
     }
 
     Scaffold(
@@ -127,7 +130,13 @@ fun Model3DViewerScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = if (currentViewMode == "360") "Visor 360° • Registro Multivista" else if (isDemo) "Visor 3D • Muestra Patrimonial" else "Visor 3D • Reconstrucción IA",
+                            text = if (currentViewMode == "360" || !hasGlbModel) {
+                                if (artPiece.allImages.size > 1) "Visor 360° • Registro Multivista" else "Visor de Detalle • Fotografía"
+                            } else if (isDemo) {
+                                "Visor 3D • Malla Patrimonial"
+                            } else {
+                                "Visor 3D • Malla Volumétrica GLB"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -183,13 +192,26 @@ fun Model3DViewerScreen(
                 .padding(paddingValues)
                 .background(Color(0xFF18191B))
         ) {
-            if (currentViewMode == "360" && has360Images) {
+            if (currentViewMode == "360" || !hasGlbModel) {
                 // Modo 1: Visor Interactivo 360° Turntable (Museo)
-                InteractiveTurntableViewer(
-                    imagePaths = artPiece.allImages,
-                    modifier = Modifier.fillMaxSize()
-                )
-            } else {
+                if (artPiece.allImages.isNotEmpty()) {
+                    InteractiveTurntableViewer(
+                        imagePaths = artPiece.allImages,
+                        modifier = Modifier.fillMaxSize()
+                    )
+                } else {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text(
+                            text = "No hay fotografías disponibles para esta obra",
+                            color = Color.LightGray,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+            } else if (encodedModelUrl != null) {
                 // Modo 2: Malla 3D Volumétrica .GLB con Model-Viewer
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
@@ -369,7 +391,9 @@ fun Model3DViewerScreen(
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
                                 Text(
-                                    text = if (currentViewMode == "360") "360° Museo" else if (isDemo) "Muestra" else "3D IA",
+                                    text = if (currentViewMode == "360" || !hasGlbModel) {
+                                    if (artPiece.allImages.size > 1) "360° Museo" else "Foto Frontal"
+                                } else if (isDemo) "Muestra" else "Malla 3D",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -442,7 +466,9 @@ fun Model3DViewerScreen(
                                     color = MaterialTheme.colorScheme.primaryContainer
                                 ) {
                                     Text(
-                                        text = if (currentViewMode == "360") "360° Museo" else if (isDemo) "Muestra" else "3D",
+                                        text = if (currentViewMode == "360" || !hasGlbModel) {
+                                            if (artPiece.allImages.size > 1) "360° Museo" else "Foto Frontal"
+                                        } else if (isDemo) "Muestra" else "Malla 3D",
                                         style = MaterialTheme.typography.labelSmall,
                                         fontWeight = FontWeight.Bold,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -557,7 +583,7 @@ fun Model3DViewerScreen(
                 }
             }
 
-            if (isPageLoading && currentViewMode == "3D") {
+            if (isPageLoading && currentViewMode == "3D" && hasGlbModel) {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center

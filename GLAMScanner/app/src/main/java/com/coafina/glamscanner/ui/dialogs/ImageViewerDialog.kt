@@ -291,7 +291,7 @@ fun ImageViewerDialog(
                         // Multi-view thumbnails if more than 1 image
                         if (images.size > 1) {
                             Text(
-                                text = "Vistas capturadas (${images.size} fotos para IA):",
+                                text = "Vistas capturadas (${images.size} ángulos 360°):",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Color.White.copy(alpha = 0.8f),
                                 fontWeight = FontWeight.SemiBold

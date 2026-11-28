@@ -84,6 +84,7 @@ fun InteractiveTurntableViewer(
     val calculatedDeg = (currentIndex * stepAngle).toInt()
 
     val currentLabel = when {
+        totalImages == 1 -> "Vista Frontal"
         calculatedDeg == 0 -> "Frente (0°)"
         calculatedDeg == 90 -> "Perfil Derecho (90°)"
         calculatedDeg == 180 -> "Espalda (180°)"
@@ -102,15 +103,28 @@ fun InteractiveTurntableViewer(
             )
             .pointerInput(totalImages, scale) {
                 if (scale <= 1.05f) {
-                    // Si no tiene zoom, el arrastre horizontal gira la pieza en 360°
-                    detectDragGestures(
-                        onDragStart = { isAutoRotating = false },
-                        onDrag = { change, dragAmount ->
-                            change.consume()
-                            // Sensibilidad de giro suave
-                            currentAngleDeg -= dragAmount.x * 0.45f
+                    if (totalImages > 1) {
+                        // Si no tiene zoom y hay varias fotos, el arrastre horizontal gira la pieza en 360°
+                        detectDragGestures(
+                            onDragStart = { isAutoRotating = false },
+                            onDrag = { change, dragAmount ->
+                                change.consume()
+                                // Sensibilidad de giro suave
+                                currentAngleDeg -= dragAmount.x * 0.45f
+                            }
+                        )
+                    } else {
+                        // Si es foto única, permitir zoom/pan táctil
+                        detectTransformGestures { _, pan, zoom, _ ->
+                            scale = (scale * zoom).coerceIn(1f, 4f)
+                            offsetX += pan.x
+                            offsetY += pan.y
+                            if (scale <= 1.05f) {
+                                offsetX = 0f
+                                offsetY = 0f
+                            }
                         }
-                    )
+                    }
                 } else {
                     // Si tiene zoom, permitir desplazar el encuadre
                     detectTransformGestures { _, pan, zoom, _ ->
@@ -190,7 +204,7 @@ fun InteractiveTurntableViewer(
                 )
                 Spacer(modifier = Modifier.width(6.dp))
                 Text(
-                    text = "360°: $currentLabel (${normalizedDeg.toInt()}°)",
+                    text = if (totalImages > 1) "360°: $currentLabel (${normalizedDeg.toInt()}°)" else "Vista Fotográfica Frontal",
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White,
                     fontWeight = FontWeight.SemiBold
@@ -259,7 +273,7 @@ fun InteractiveTurntableViewer(
                 color = Color(0x88000000)
             ) {
                 Text(
-                    text = "👈 Desliza horizontalmente para rotar en 360° 👉",
+                    text = if (totalImages > 1) "👈 Desliza horizontalmente para rotar en 360° 👉" else "🔍 Pellizca con dos dedos para hacer zoom",
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.LightGray,
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)

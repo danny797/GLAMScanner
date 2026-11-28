@@ -358,10 +358,7 @@ object OpenMuseumService {
             }
         }
 
-        // Si es tridimensional y no tiene vistas adicionales, adjuntar modelo 3D de muestra
-        val localModelPath = if (artwork.isThreeDimensional && savedMultiView.size <= 1) {
-            FileUtils.copyAssetModelToInternal(context, "models/heritage_belvedere.glb")
-        } else null
+        val localModelPath: String? = null
 
         ArtPiece(
             title = artwork.title,

@@ -54,7 +54,7 @@ En Venezuela y en gran parte de América Latina, las instituciones **GLAM** (*Ga
 
 **GLAMScanner** es una aplicación nativa para Android desarrollada en **Kotlin** y **Jetpack Compose (Material You)**, diseñada específicamente para el **Reto 6 del Hackathon CoAfina 2026: «Del cajón del museo a los datos abiertos»**. 
 
-Combina visión por computadora con inteligencia artificial en el dispositivo (Edge AI), modelado tridimensional, reconciliación ontológica y comunicación directa con la API de MediaWiki para cerrar la brecha entre el almacenamiento físico y el conocimiento libre mundial.
+Combina escaneo documental de alta precisión, fotografía interactiva 360° (multivista para objetos tridimensionales), reconciliación ontológica con Wikidata y comunicación directa con la API de MediaWiki para cerrar la brecha entre el almacenamiento físico y el conocimiento libre mundial.
 
 <div align="center">
   <img src="docs/screenshots/catalog_view.png" width="23%" alt="Catálogo Patrimonial" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
@@ -159,10 +159,10 @@ flowchart TD
 
 * **Lenguaje:** Kotlin 2.0.
 * **Interfaz de Usuario:** Jetpack Compose con paleta de diseño patrimonial (*Azul Prusia*, *Ocre Tostado*, *Piedra Caliza*).
-* **Visión Artificial:** Google ML Kit Document Scanner & Barcode Scanning.
+* **Escaneo y Códigos:** Google ML Kit Document Scanner & Barcode Scanning.
 * **Red y APIs:** OkHttp 4.12, Gson, Wikimedia Commons Action API.
 * **Carga de Imágenes:** Coil Compose con caché en disco y memoria.
-* **Renderizado 3D:** Google Model-Viewer / Filament.
+* **Visualización 360° y 3D:** Visor Turntable nativo en Jetpack Compose & Google Model-Viewer.
 
 ---
 
@@ -226,7 +226,7 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 ## 8. Enlaces y Materiales Adicionales
 
-* 📦 **Descarga Directa del APK (Release Oficial v1.2.0):**  
+* 📦 **Descarga Directa del APK (Release Oficial v1.2.1):**  
   [Descargar GLAMScanner APK Release](https://github.com/danny797/GLAMScanner/releases/latest)
 * 📑 **Bases del Reto 6 CLISI CoAfina:**  
   *«Del cajón del museo a los datos abiertos»*

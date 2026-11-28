@@ -69,7 +69,7 @@ object FileUtils {
     /**
      * Saves an input stream directly into a .glb file in the models directory.
      */
-    fun saveModelStreamLocally(context: Context, input: java.io.InputStream, fileName: String = "ai_model_${UUID.randomUUID()}.glb"): String? {
+    fun saveModelStreamLocally(context: Context, input: java.io.InputStream, fileName: String = "model_3d_${UUID.randomUUID()}.glb"): String? {
         return try {
             val modelsDir = File(context.filesDir, "models")
             if (!modelsDir.exists()) {

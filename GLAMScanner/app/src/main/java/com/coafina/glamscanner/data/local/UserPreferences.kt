@@ -50,10 +50,6 @@ class UserPreferences(context: Context) {
         get() = prefs.getBoolean(KEY_REMEMBER, true)
         set(value) = prefs.edit().putBoolean(KEY_REMEMBER, value).apply()
 
-    var tripoApiKey: String
-        get() = prefs.getString(KEY_TRIPO_KEY, "") ?: ""
-        set(value) = prefs.edit().putString(KEY_TRIPO_KEY, value.trim()).apply()
-
     // Tour de Bienvenida (Onboarding inicial)
     var hasCompletedOnboarding: Boolean
         get() = prefs.getBoolean(KEY_HAS_COMPLETED_ONBOARDING, false)
@@ -70,7 +66,6 @@ class UserPreferences(context: Context) {
         private const val KEY_DEFAULT_SLOTS = "default_slots"
         private const val KEY_AUTO_REMOVE_BG = "auto_remove_bg"
         private const val KEY_CSV_DELIMITER = "csv_delimiter"
-        private const val KEY_TRIPO_KEY = "tripo_api_key"
         private const val KEY_HAS_COMPLETED_ONBOARDING = "has_completed_onboarding"
 
         private const val KEY_WIKI_USER = "wiki_username"

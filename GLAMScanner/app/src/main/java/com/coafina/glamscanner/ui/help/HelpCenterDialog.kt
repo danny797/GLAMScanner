@@ -65,7 +65,7 @@ fun HelpCenterDialog(
             FaqItem(
                 category = "Escaneo 2D",
                 question = "¿Cómo lograr la mejor captura de pinturas y grabados?",
-                answer = "Para cuadros, lienzos y documentos planos:\n• Encuadre frontal: Coloca el lente perpendicular y paralelo a la superficie de la obra. Ayúdate con la cuadrícula de la cámara para que los bordes no queden en trapecio.\n• Iluminación difusa: Ilumina la obra desde los dos laterales a 45° para evitar sombras molestas y nunca apuntes el flash del teléfono al barniz.\n• Metadatos automáticos: Al capturar, la IA integrada lee la cédula o texto cercano para completar título, autor, técnica y año de forma automática.",
+                answer = "Para cuadros, lienzos y documentos planos:\n• Encuadre frontal: Coloca el lente perpendicular y paralelo a la superficie de la obra. Ayúdate con la cuadrícula de la cámara para que los bordes no queden en trapecio.\n• Iluminación difusa: Ilumina la obra desde los dos laterales a 45° para evitar sombras molestas y nunca apuntes el flash del teléfono al barniz.\n• Metadatos estructurados: Registra el título, autor, técnica y año para generar la ficha técnica bajo estándares museográficos oficiales.",
                 icon = Icons.Default.CropFree,
                 highlightTip = "🖼️ Tip: Deja un margen de 2 a 3 cm alrededor del marco; luego puedes usar el recorte para ajustar la pieza."
             ),

@@ -68,7 +68,7 @@ fun OnboardingTourDialog(
             ),
             TourSlide(
                 title = "Digitalización 2D (Pinturas)",
-                subtitle = "Encuadre frontal, iluminación y extracción IA",
+                subtitle = "Encuadre frontal, iluminación y registro de ficha",
                 icon = Icons.Default.CropFree,
                 iconColor = Color(0xFF2E7D32),
                 badge = "Pinturas, Grabados y Documentos",

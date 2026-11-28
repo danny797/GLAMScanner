@@ -237,7 +237,7 @@ fun SettingsScreen(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "🧹 Limpieza de fondo con IA por defecto",
+                                text = "🧹 Limpieza de fondo automática por defecto",
                                 style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.SemiBold
                             )

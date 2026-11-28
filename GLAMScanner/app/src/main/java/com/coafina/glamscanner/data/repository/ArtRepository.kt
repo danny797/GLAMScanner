@@ -130,6 +130,11 @@ class ArtRepository(private val context: Context) {
                                 externalUrl = "https://commons.wikimedia.org/wiki/Category:Statue_of_a_Victorious_Youth_(Getty_Museum,_77.AB.30)",
                                 isSyncedWithWikimedia = true
                             )
+                        } else if (!piece.localModelPath.isNullOrBlank() && 
+                                   (piece.localModelPath.contains("heritage_model", ignoreCase = true) ||
+                                    piece.localModelPath.contains("belvedere", ignoreCase = true))) {
+                            wasUpdated = true
+                            piece.copy(localModelPath = null)
                         } else {
                             piece
                         }

@@ -494,7 +494,7 @@ fun Capture3DScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "🧹 Limpiar fondo con IA (ML Kit)",
+                            text = "🧹 Segmentar y limpiar fondo (ML Kit)",
                             style = MaterialTheme.typography.bodyMedium,
                             fontWeight = FontWeight.SemiBold
                         )
