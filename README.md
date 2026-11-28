@@ -7,7 +7,7 @@
 
 **Solución Móvil Integral para la Digitalización Patrimonial, Fichaje Museográfico Estructurado y Publicación Directa en Wikimedia Commons & Wikidata**
 
-[![Hackathon](https://img.shields.io/badge/CoAfina%202026-Reto%206%20CLISI-1B4965?style=for-the-badge&logo=wikimedia-commons&logoColor=white)](https://coafina.org)
+[![Hackathon](https://img.shields.io/badge/CoAfina%202026-Reto%206%20CLISI-1B4965?style=for-the-badge&logo=wikimedia-commons&logoColor=white)]([https://coafina.org](https://laconga.redclara.net/hackathon/#about))
 [![Android](https://img.shields.io/badge/Android-14%2B%20(API%2026%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Licencia](https://img.shields.io/badge/Licencia-CC--BY%204.0-B07D3A?style=for-the-badge&logo=creative-commons&logoColor=white)](LICENSE)
