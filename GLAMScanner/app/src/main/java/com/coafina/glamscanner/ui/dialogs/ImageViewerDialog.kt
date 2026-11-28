@@ -129,7 +129,7 @@ fun ImageViewerDialog(
                             }
                         }
 
-                        if (onEditPiece != null) {
+                        if (!artPiece.isExternalCollection && onEditPiece != null) {
                             IconButton(onClick = {
                                 onDismiss()
                                 onEditPiece(artPiece)
@@ -382,7 +382,7 @@ fun ImageViewerDialog(
                                 }
                             }
 
-                            if (onEditPiece != null) {
+                            if (!artPiece.isExternalCollection && onEditPiece != null) {
                                 OutlinedButton(
                                     onClick = {
                                         onDismiss()

@@ -57,11 +57,13 @@ En Venezuela y en gran parte de América Latina, las instituciones **GLAM** (*Ga
 Combina visión por computadora con inteligencia artificial en el dispositivo (Edge AI), modelado tridimensional, reconciliación ontológica y comunicación directa con la API de MediaWiki para cerrar la brecha entre el almacenamiento físico y el conocimiento libre mundial.
 
 <div align="center">
-  <img src="docs/screenshots/catalog_view.png" width="31%" alt="Catálogo GLAMScanner" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+  <img src="docs/screenshots/catalog_view.png" width="23%" alt="Catálogo Patrimonial" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
   &nbsp;
-  <img src="docs/screenshots/explore_view.png" width="31%" alt="Explorador de Repositorios" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+  <img src="docs/screenshots/tour_spotlight.png" width="23%" alt="Tour Interactivo Spotlight" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
   &nbsp;
-  <img src="docs/screenshots/upload_dialog.png" width="31%" alt="Subida Directa a Wikimedia" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+  <img src="docs/screenshots/viewer_3d.png" width="23%" alt="Visor 360° Interactivo" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+  &nbsp;
+  <img src="docs/screenshots/museum_label_qr.png" width="23%" alt="Cédula de Sala con QR" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
 </div>
 
 ---

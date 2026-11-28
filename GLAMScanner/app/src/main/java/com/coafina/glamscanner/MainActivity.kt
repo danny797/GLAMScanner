@@ -506,12 +506,7 @@ fun GLAMApp(
                 ArtPieceDetailDialog(
                     artPiece = piece,
                     onDismiss = { qrScannedPiece = null },
-                    onEditClick = if (!piece.isExternalCollection) {
-                        {
-                            qrScannedPiece = null
-                            currentScreen = Screen.MetadataEdit(piece, isNew = false)
-                        }
-                    } else null,
+                    onEditClick = null, // Las obras escaneadas por cámara QR en sala son solo lectura (Modo Visitante)
                     onViewImage = { _ -> },
                     onView3D = if (piece.type == ArtPieceType.THREE_DIMENSIONAL) {
                         {

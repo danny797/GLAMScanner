@@ -7,6 +7,9 @@ import android.webkit.*
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -147,11 +150,13 @@ fun Model3DViewerScreen(
                             )
                         }
                     }
-                    IconButton(onClick = { onEditPiece(artPiece) }) {
-                        Icon(
-                            imageVector = Icons.Default.Edit,
-                            contentDescription = "Editar Ficha Técnica"
-                        )
+                    if (!artPiece.isExternalCollection) {
+                        IconButton(onClick = { onEditPiece(artPiece) }) {
+                            Icon(
+                                imageVector = Icons.Default.Edit,
+                                contentDescription = "Editar Ficha Técnica"
+                            )
+                        }
                     }
                     IconButton(onClick = { showUploadDialog = true }) {
                         Icon(
@@ -247,8 +252,8 @@ fun Model3DViewerScreen(
                 // Controles flotantes en modo Malla 3D (Auto-rotar y Centrar cámara)
                 Surface(
                     modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(end = 16.dp, bottom = 80.dp),
+                        .align(Alignment.CenterEnd)
+                        .padding(end = 16.dp),
                     shape = RoundedCornerShape(16.dp),
                     color = Color(0xDD1E2026),
                     tonalElevation = 6.dp
@@ -398,58 +403,53 @@ fun Model3DViewerScreen(
                         }
                     }
                 } else {
-                    // Modo expandido: Ficha técnica completa con botón para colapsar
+                    // Modo expandido: Ficha técnica completa y organizada
                     Column(
-                        modifier = Modifier.padding(14.dp)
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .heightIn(max = 380.dp)
+                            .verticalScroll(rememberScrollState()),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
+                        // Cabecera: Título + Badge + Botón Minimizar
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
+                            verticalAlignment = Alignment.Top
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Row(
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                ) {
-                                    Text(
-                                        text = if (artPiece.author.isBlank()) "(Autor por catalogar)" else artPiece.author,
-                                        style = MaterialTheme.typography.bodyMedium,
-                                        fontWeight = FontWeight.SemiBold
-                                    )
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = MaterialTheme.colorScheme.primaryContainer
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Icon(
-                                                imageVector = if (isDemo) Icons.Default.Info else Icons.Default.AutoAwesome,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(11.dp),
-                                                tint = MaterialTheme.colorScheme.onPrimaryContainer
-                                            )
-                                            Spacer(modifier = Modifier.width(3.dp))
-                                            Text(
-                                                text = if (isDemo) "Muestra Patrimonial" else "Modelo 3D IA",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                                            )
-                                        }
-                                    }
-                                }
-                                val dateInfo = if (artPiece.dateOrPeriod.isNotBlank()) " • ${artPiece.dateOrPeriod}" else ""
-                                val originInfo = if (artPiece.originSite.isNotBlank()) " • 📍 ${artPiece.originSite}" else ""
                                 Text(
-                                    text = "${artPiece.technique.ifBlank { artPiece.category.ifBlank { "Escultura 3D" } }}$dateInfo$originInfo",
+                                    text = if (artPiece.title.isBlank()) "Pieza Patrimonial 3D" else artPiece.title,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = if (artPiece.author.isBlank()) "Autor: Desconocido" else "Autor: ${artPiece.author}",
                                     style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.primary
                                 )
                             }
 
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Surface(
+                                    shape = RoundedCornerShape(8.dp),
+                                    color = MaterialTheme.colorScheme.primaryContainer
+                                ) {
+                                    Text(
+                                        text = if (currentViewMode == "360") "360° Museo" else if (isDemo) "Muestra" else "3D",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp)
+                                    )
+                                }
+
                                 IconButton(
                                     onClick = { isCardExpanded = false },
                                     modifier = Modifier.size(32.dp)
@@ -463,53 +463,91 @@ fun Model3DViewerScreen(
                             }
                         }
 
-                        if (artPiece.description.isNotBlank()) {
-                            Spacer(modifier = Modifier.height(6.dp))
-                            Text(
-                                text = artPiece.description,
-                                style = MaterialTheme.typography.bodySmall,
-                                maxLines = 2,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+                            thickness = 0.8.dp
+                        )
+
+                        // Cuadrícula de metadatos ordenados
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (artPiece.dateOrPeriod.isNotBlank()) {
+                                MetadataMiniRow(label = "Datación", value = artPiece.dateOrPeriod)
+                            }
+                            if (artPiece.originSite.isNotBlank()) {
+                                MetadataMiniRow(label = "Procedencia", value = artPiece.originSite)
+                            }
+                            if (artPiece.technique.isNotBlank()) {
+                                MetadataMiniRow(label = "Técnica", value = artPiece.technique)
+                            }
+                            if (artPiece.dimensions.isNotBlank()) {
+                                MetadataMiniRow(label = "Dimensiones", value = artPiece.dimensions)
+                            }
+                            if (artPiece.institution.isNotBlank()) {
+                                MetadataMiniRow(label = "Institución", value = artPiece.institution)
+                            }
+                            MetadataMiniRow(label = "Licencia", value = artPiece.license.title)
                         }
 
-                        Spacer(modifier = Modifier.height(10.dp))
+                        if (artPiece.description.isNotBlank()) {
+                            Surface(
+                                shape = RoundedCornerShape(10.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = artPiece.description,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.padding(10.dp),
+                                    lineHeight = 18.sp
+                                )
+                            }
+                        }
 
                         if (artPiece.allImages.isNotEmpty()) {
                             OutlinedButton(
                                 onClick = { showImageViewer = true },
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(12.dp)
                             ) {
                                 Icon(Icons.Default.PhotoLibrary, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(6.dp))
-                                Text("Ver Fotos de Captura Originales (${artPiece.allImages.size})")
+                                Text("Ver Fotos de Captura (${artPiece.allImages.size})")
                             }
-                            Spacer(modifier = Modifier.height(8.dp))
                         }
 
+                        // Botones de acción inferiores
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            OutlinedButton(
-                                onClick = { onEditPiece(artPiece) },
-                                modifier = Modifier.weight(1f)
-                            ) {
-                                Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
-                                Spacer(modifier = Modifier.width(4.dp))
-                                Text("Editar Ficha")
+                            if (!artPiece.isExternalCollection) {
+                                OutlinedButton(
+                                    onClick = { onEditPiece(artPiece) },
+                                    modifier = Modifier.weight(1f),
+                                    shape = RoundedCornerShape(12.dp)
+                                ) {
+                                    Icon(Icons.Default.Edit, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(4.dp))
+                                    Text("Editar", maxLines = 1)
+                                }
                             }
 
                             Button(
                                 onClick = { showUploadDialog = true },
-                                modifier = Modifier.weight(1.2f)
+                                modifier = Modifier.weight(1.2f),
+                                shape = RoundedCornerShape(12.dp)
                             ) {
                                 Icon(Icons.Default.CloudUpload, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
-                                Text("Publicar")
+                                Text("Publicar", maxLines = 1)
                             }
 
-                            OutlinedButton(onClick = onShowWikitext) {
+                            OutlinedButton(
+                                onClick = onShowWikitext,
+                                shape = RoundedCornerShape(12.dp)
+                            ) {
                                 Icon(Icons.Default.Code, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text("Wiki")
@@ -547,6 +585,30 @@ fun Model3DViewerScreen(
             artPiece = artPiece,
             onDismiss = { showImageViewer = false },
             onEditPiece = onEditPiece
+        )
+    }
+}
+
+@Composable
+private fun MetadataMiniRow(label: String, value: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.bodySmall,
+            fontWeight = FontWeight.Medium,
+            color = MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 12.dp)
         )
     }
 }

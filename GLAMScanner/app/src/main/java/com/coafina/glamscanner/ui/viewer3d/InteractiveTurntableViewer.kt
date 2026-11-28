@@ -201,8 +201,8 @@ fun InteractiveTurntableViewer(
         // Barra de Controles Flotante (Girar Automático, Reset, Zoom)
         Surface(
             modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 16.dp, bottom = 80.dp),
+                .align(Alignment.CenterEnd)
+                .padding(end = 16.dp),
             shape = RoundedCornerShape(16.dp),
             color = Color(0xDD1E2026),
             tonalElevation = 6.dp
@@ -245,14 +245,14 @@ fun InteractiveTurntableViewer(
             }
         }
 
-        // Guía de uso en la parte inferior
+        // Guía de uso en la parte superior (debajo del indicador de ángulo)
         AnimatedVisibility(
             visible = scale <= 1.05f && !isAutoRotating,
             enter = fadeIn(),
             exit = fadeOut(),
             modifier = Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 85.dp)
+                .align(Alignment.TopCenter)
+                .padding(top = 64.dp)
         ) {
             Surface(
                 shape = RoundedCornerShape(12.dp),
