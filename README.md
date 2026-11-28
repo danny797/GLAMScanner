@@ -235,11 +235,11 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 ## 9. Equipo de Desarrollo
 
-Proyecto desarrollado con orgullo para el **Hackathon CoAfina 2026**:
+Proyecto desarrollado para el **Hackathon CoAfina 2026** por:
 
 *  **Daniel Rodríguez (UCV)**
 *  **Patricia Rosales (UCV)**
-*  **Yariana Orozco**
+*  **Yariana Orozco (LUZ)**
 
 ---
 
