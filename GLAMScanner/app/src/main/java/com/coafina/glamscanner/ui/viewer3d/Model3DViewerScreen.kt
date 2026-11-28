@@ -21,7 +21,11 @@ import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.PhotoLibrary
+import kotlinx.coroutines.delay
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,11 +59,15 @@ fun Model3DViewerScreen(
     val modelUrl = remember(artPiece) {
         if (!artPiece.localModelPath.isNullOrBlank()) {
             val file = File(artPiece.localModelPath)
-            "https://appassets.androidplatform.net/storage/models/${file.name}"
+            if (file.exists()) {
+                "https://appassets.androidplatform.net/storage/models/${file.name}"
+            } else {
+                "https://appassets.androidplatform.net/assets/models/heritage_belvedere.glb"
+            }
         } else if (!artPiece.remoteModelUrl.isNullOrBlank()) {
             artPiece.remoteModelUrl
         } else {
-            "https://appassets.androidplatform.net/assets/models/heritage_horse.glb"
+            "https://appassets.androidplatform.net/assets/models/heritage_belvedere.glb"
         }
     }
 
@@ -67,10 +75,19 @@ fun Model3DViewerScreen(
         URLEncoder.encode(modelUrl, StandardCharsets.UTF_8.toString())
     }
 
-    var isPageLoading by remember { mutableStateOf(true) }
+    var isPageLoading by remember { mutableStateOf(false) }
+    var webViewRef by remember { mutableStateOf<WebView?>(null) }
+    var is3dRotating by remember { mutableStateOf(true) }
     var showUploadDialog by remember { mutableStateOf(false) }
     var showImageViewer by remember { mutableStateOf(false) }
     var isCardExpanded by remember { mutableStateOf(false) }
+
+    LaunchedEffect(isPageLoading) {
+        if (isPageLoading) {
+            delay(1500)
+            isPageLoading = false
+        }
+    }
 
     val assetLoader = remember {
         WebViewAssetLoader.Builder()
@@ -91,7 +108,7 @@ fun Model3DViewerScreen(
                               artPiece.technique.contains("Turntable", ignoreCase = true)
 
     var currentViewMode by remember(artPiece) {
-        mutableStateOf(if (isTurntableTechnique || !hasGlbModel) "360" else "3D")
+        mutableStateOf(if (isTurntableTechnique && has360Images) "360" else if (hasGlbModel) "3D" else "360")
     }
 
     Scaffold(
@@ -107,7 +124,7 @@ fun Model3DViewerScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                         Text(
-                            text = if (isDemo) "Visor 3D • Muestra Patrimonial" else "Visor 3D • Reconstrucción IA",
+                            text = if (currentViewMode == "360") "Visor 360° • Registro Multivista" else if (isDemo) "Visor 3D • Muestra Patrimonial" else "Visor 3D • Reconstrucción IA",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -196,6 +213,8 @@ fun Model3DViewerScreen(
                                     val response = assetLoader.shouldInterceptRequest(url)
                                     if (response != null && url.path?.endsWith(".glb", ignoreCase = true) == true) {
                                         response.mimeType = "model/gltf-binary"
+                                    } else if (response != null && url.path?.endsWith(".js", ignoreCase = true) == true) {
+                                        response.mimeType = "application/javascript"
                                     }
                                     return response
                                 }
@@ -217,9 +236,55 @@ fun Model3DViewerScreen(
                                 }
                             }
                             loadUrl("https://appassets.androidplatform.net/assets/model_viewer.html?model=$encodedModelUrl")
+                            webViewRef = this
                         }
+                    },
+                    update = { wv ->
+                        webViewRef = wv
                     }
                 )
+
+                // Controles flotantes en modo Malla 3D (Auto-rotar y Centrar cámara)
+                Surface(
+                    modifier = Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(end = 16.dp, bottom = 80.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color(0xDD1E2026),
+                    tonalElevation = 6.dp
+                ) {
+                    Column(
+                        modifier = Modifier.padding(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        IconButton(
+                            onClick = {
+                                is3dRotating = !is3dRotating
+                                webViewRef?.evaluateJavascript("toggleAutoRotate()", null)
+                            },
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Icon(
+                                imageVector = if (is3dRotating) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                contentDescription = if (is3dRotating) "Pausar Giro" else "Auto Giro 3D",
+                                tint = if (is3dRotating) MaterialTheme.colorScheme.primary else Color.White
+                            )
+                        }
+
+                        IconButton(
+                            onClick = {
+                                webViewRef?.evaluateJavascript("resetCamera()", null)
+                            },
+                            modifier = Modifier.size(40.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.RestartAlt,
+                                contentDescription = "Centrar Cámara",
+                                tint = Color.White
+                            )
+                        }
+                    }
+                }
             }
 
             // Selector flotante para alternar entre Malla 3D y Visor 360° (si ambos están disponibles)
@@ -299,7 +364,7 @@ fun Model3DViewerScreen(
                                 color = MaterialTheme.colorScheme.primaryContainer
                             ) {
                                 Text(
-                                    text = if (isDemo) "Muestra" else "3D IA",
+                                    text = if (currentViewMode == "360") "360° Museo" else if (isDemo) "Muestra" else "3D IA",
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
@@ -454,7 +519,7 @@ fun Model3DViewerScreen(
                 }
             }
 
-            if (isPageLoading) {
+            if (isPageLoading && currentViewMode == "3D") {
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center

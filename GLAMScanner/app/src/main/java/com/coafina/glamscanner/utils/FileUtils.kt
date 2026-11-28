@@ -35,7 +35,7 @@ object FileUtils {
     /**
      * Copies a bundled heritage 3D model asset to internal storage.
      */
-    fun copyAssetModelToInternal(context: Context, assetName: String = "models/heritage_horse.glb"): String? {
+    fun copyAssetModelToInternal(context: Context, assetName: String = "models/heritage_belvedere.glb"): String? {
         return try {
             val modelsDir = File(context.filesDir, "models")
             if (!modelsDir.exists()) {
@@ -55,19 +55,13 @@ object FileUtils {
     }
 
     /**
-     * Returns a heritage sample 3D model (rotates between horse and helmet).
+     * Returns a heritage sample 3D model (Torso del Belvedere or Helmet).
      */
     fun getHeritageSampleModel(context: Context, preferredModel: String? = null): String? {
         val asset = when (preferredModel?.lowercase()) {
             "helmet", "casco", "armadura", "arqueologia" -> "models/heritage_helmet.glb"
-            "horse", "caballo", "escultura" -> "models/heritage_horse.glb"
-            else -> {
-                if (System.currentTimeMillis() % 2 == 0L) {
-                    "models/heritage_helmet.glb"
-                } else {
-                    "models/heritage_horse.glb"
-                }
-            }
+            "belvedere", "escultura", "torso" -> "models/heritage_belvedere.glb"
+            else -> "models/heritage_belvedere.glb"
         }
         return copyAssetModelToInternal(context, asset)
     }

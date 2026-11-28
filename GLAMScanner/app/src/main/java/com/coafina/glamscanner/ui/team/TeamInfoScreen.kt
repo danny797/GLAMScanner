@@ -106,23 +106,9 @@ fun TeamInfoScreen() {
                 letterSpacing = 1.sp
             )
 
-            MemberCard(
-                name = "Daniel Rodriguez",
-                role = "Desarrollo de Software & Arquitectura Móvil",
-                icon = Icons.Default.Code
-            )
-
-            MemberCard(
-                name = "Patricia Rosales",
-                role = "Diseño GLAM & Estándares de Metadatos",
-                icon = Icons.Default.Palette
-            )
-
-            MemberCard(
-                name = "Yariana Orozco",
-                role = "Digitalización & Curaduría Patrimonial",
-                icon = Icons.Default.AutoStories
-            )
+            MemberCard(name = "Daniel Rodríguez")
+            MemberCard(name = "Patricia Rosales")
+            MemberCard(name = "Yariana Orozco")
 
             // Sección Institución y Reto
             Text(
@@ -163,7 +149,11 @@ fun TeamInfoScreen() {
 }
 
 @Composable
-private fun MemberCard(name: String, role: String, icon: androidx.compose.ui.graphics.vector.ImageVector) {
+private fun MemberCard(
+    name: String,
+    role: String? = null,
+    icon: androidx.compose.ui.graphics.vector.ImageVector = Icons.Default.Person
+) {
     Card(
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -196,11 +186,13 @@ private fun MemberCard(name: String, role: String, icon: androidx.compose.ui.gra
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold
                 )
-                Text(
-                    text = role,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (!role.isNullOrBlank()) {
+                    Text(
+                        text = role,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }

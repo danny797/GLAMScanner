@@ -32,12 +32,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
+import com.coafina.glamscanner.BuildConfig
 import com.coafina.glamscanner.R
 import com.coafina.glamscanner.data.model.ArtPiece
 import com.coafina.glamscanner.data.model.ArtPieceType
+import com.coafina.glamscanner.data.remote.AppUpdateInfo
+import com.coafina.glamscanner.data.remote.UpdateChecker
 import com.coafina.glamscanner.data.wikimedia.WikimediaFormatter
 import com.coafina.glamscanner.ui.dialogs.ArtPieceDetailDialog
 import com.coafina.glamscanner.ui.dialogs.ImageViewerDialog
+import com.coafina.glamscanner.ui.dialogs.UpdateAvailableDialog
 import com.coafina.glamscanner.ui.dialogs.MuseumLabelDialog
 import com.coafina.glamscanner.ui.dialogs.PlatformUploadDialog
 import com.coafina.glamscanner.ui.dialogs.WikimediaExportDialog
@@ -77,6 +81,17 @@ fun CatalogScreen(
     var pieceForDetail by remember { mutableStateOf<ArtPiece?>(null) }
     var pieceToDelete by remember { mutableStateOf<ArtPiece?>(null) }
     var showInfoDialog by remember { mutableStateOf(false) }
+    var updateInfoForDialog by remember { mutableStateOf<AppUpdateInfo?>(null) }
+
+    LaunchedEffect(Unit) {
+        val result = UpdateChecker.check()
+        if (result.isSuccess) {
+            val info = result.getOrNull()
+            if (info?.hasUpdate == true) {
+                updateInfoForDialog = info
+            }
+        }
+    }
 
     val localCount = remember(pieces) { pieces.count { !it.isExternalCollection } }
     val downloadedCount = remember(pieces) { pieces.count { it.isExternalCollection } }
@@ -692,7 +707,7 @@ fun CatalogScreen(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "Hackathon CoAfina 2026",
+                                text = "Hackathon CoAfina 2026 • v${BuildConfig.VERSION_NAME}",
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.primary
@@ -734,9 +749,9 @@ fun CatalogScreen(
                     )
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        TeamMemberRow(name = "Daniel Rodriguez", role = "Desarrollo de Software & Arquitectura")
-                        TeamMemberRow(name = "Patricia Rosales", role = "Diseño GLAM & Estándares de Metadatos")
-                        TeamMemberRow(name = "Yariana Orozco", role = "Digitalización & Curaduría Patrimonial")
+                        TeamMemberRow(name = "Daniel Rodríguez")
+                        TeamMemberRow(name = "Patricia Rosales")
+                        TeamMemberRow(name = "Yariana Orozco")
                     }
 
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -774,10 +789,17 @@ fun CatalogScreen(
             }
         }
     }
+
+    updateInfoForDialog?.let { updateInfo ->
+        UpdateAvailableDialog(
+            updateInfo = updateInfo,
+            onDismiss = { updateInfoForDialog = null }
+        )
+    }
 }
 
 @Composable
-private fun TeamMemberRow(name: String, role: String) {
+private fun TeamMemberRow(name: String, role: String? = null) {
     Surface(
         shape = RoundedCornerShape(10.dp),
         color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f),
@@ -810,11 +832,13 @@ private fun TeamMemberRow(name: String, role: String) {
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
                 )
-                Text(
-                    text = role,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                if (!role.isNullOrBlank()) {
+                    Text(
+                        text = role,
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         }
     }

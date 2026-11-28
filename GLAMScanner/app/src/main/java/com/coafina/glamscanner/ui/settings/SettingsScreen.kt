@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -18,10 +19,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.coafina.glamscanner.BuildConfig
 import com.coafina.glamscanner.data.local.UserPreferences
 import com.coafina.glamscanner.data.model.LicenseType
+import com.coafina.glamscanner.data.remote.AppUpdateInfo
+import com.coafina.glamscanner.data.remote.UpdateChecker
+import com.coafina.glamscanner.ui.dialogs.UpdateAvailableDialog
+import com.coafina.glamscanner.ui.dialogs.WikimediaBotTutorialDialog
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -38,7 +47,14 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
     var autoRemoveBg by remember { mutableStateOf(prefs.autoRemoveBackground) }
 
     var wikiUser by remember { mutableStateOf(prefs.wikimediaUsername) }
+    var wikiPass by remember { mutableStateOf(prefs.wikimediaBotPassword) }
+    var passVisible by remember { mutableStateOf(false) }
+    var showWikimediaTutorial by remember { mutableStateOf(false) }
     var csvDelimiter by remember { mutableStateOf(prefs.csvDelimiter) }
+
+    val coroutineScope = rememberCoroutineScope()
+    var isCheckingUpdate by remember { mutableStateOf(false) }
+    var updateInfoForDialog by remember { mutableStateOf<AppUpdateInfo?>(null) }
 
     Scaffold(
         topBar = {
@@ -256,6 +272,79 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
                         shape = RoundedCornerShape(12.dp)
                     )
 
+                    OutlinedTextField(
+                        value = wikiPass,
+                        onValueChange = { wikiPass = it },
+                        label = { Text("Contraseña de Bot / Token de Acceso") },
+                        placeholder = { Text("Ej: TuUsuario@MiBot:abcdef123456") },
+                        leadingIcon = { Icon(Icons.Default.Key, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                        trailingIcon = {
+                            IconButton(onClick = { passVisible = !passVisible }) {
+                                Icon(
+                                    imageVector = if (passVisible) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                                    contentDescription = if (passVisible) "Ocultar contraseña" else "Mostrar contraseña",
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        },
+                        visualTransformation = if (passVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                        shape = RoundedCornerShape(12.dp)
+                    )
+
+                    // Card de ayuda para generar la contraseña de bot
+                    Surface(
+                        shape = RoundedCornerShape(12.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { showWikimediaTutorial = true }
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(32.dp)
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = Icons.Default.HelpOutline,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimary,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "¿Cómo crear tu contraseña de Bot?",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = "Wikimedia exige una contraseña de bot para sincronizar obras de forma segura. Toca aquí para ver el tutorial paso a paso.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.ArrowForward,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                    }
+
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -291,6 +380,105 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
                 }
             }
 
+            // SECCIÓN 4: Sistema y Actualizaciones
+            SettingsSectionHeader(title = "SISTEMA & ACTUALIZACIONES", icon = Icons.Default.SystemUpdate)
+
+            Card(
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column {
+                            Text(
+                                text = "Versión Instalada",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.Bold
+                            )
+                            Text(
+                                text = "Edición Oficial Release • CoAfina 2026",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Surface(
+                            shape = RoundedCornerShape(8.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer
+                        ) {
+                            Text(
+                                text = "v${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+
+                    Text(
+                        text = "Puedes comprobar en vivo si hay una nueva versión de GLAMScanner en GitHub con mejoras o correcciones.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+
+                    OutlinedButton(
+                        onClick = {
+                            coroutineScope.launch {
+                                isCheckingUpdate = true
+                                val res = UpdateChecker.check()
+                                isCheckingUpdate = false
+                                if (res.isSuccess) {
+                                    val info = res.getOrNull()
+                                    if (info?.hasUpdate == true) {
+                                        updateInfoForDialog = info
+                                    } else {
+                                        Toast.makeText(
+                                            context,
+                                            "¡GLAMScanner está al día! Tienes la versión v${info?.currentVersion ?: BuildConfig.VERSION_NAME}",
+                                            Toast.LENGTH_LONG
+                                        ).show()
+                                    }
+                                } else {
+                                    val err = res.exceptionOrNull()?.localizedMessage ?: "Error desconocido"
+                                    Toast.makeText(
+                                        context,
+                                        "No se pudo verificar la actualización: $err",
+                                        Toast.LENGTH_SHORT
+                                    ).show()
+                                }
+                            }
+                        },
+                        enabled = !isCheckingUpdate,
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        if (isCheckingUpdate) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(18.dp),
+                                strokeWidth = 2.dp,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Comprobando en GitHub...")
+                        } else {
+                            Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text("Buscar Actualizaciones Ahora", fontWeight = FontWeight.SemiBold)
+                        }
+                    }
+                }
+            }
+
             // BOTÓN GUARDAR
             Button(
                 onClick = {
@@ -300,6 +488,7 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
                     prefs.defaultSlotCount = defaultSlots
                     prefs.autoRemoveBackground = autoRemoveBg
                     prefs.wikimediaUsername = wikiUser
+                    prefs.wikimediaBotPassword = wikiPass
                     prefs.csvDelimiter = csvDelimiter
                     Toast.makeText(context, "Ajustes guardados correctamente", Toast.LENGTH_SHORT).show()
                 },
@@ -313,6 +502,17 @@ fun SettingsScreen(onBack: (() -> Unit)? = null) {
 
             Spacer(modifier = Modifier.height(100.dp))
         }
+    }
+
+    if (showWikimediaTutorial) {
+        WikimediaBotTutorialDialog(useBetaCluster = false, onDismiss = { showWikimediaTutorial = false })
+    }
+
+    updateInfoForDialog?.let { updateInfo ->
+        UpdateAvailableDialog(
+            updateInfo = updateInfo,
+            onDismiss = { updateInfoForDialog = null }
+        )
     }
 }
 

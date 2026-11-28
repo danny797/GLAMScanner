@@ -27,6 +27,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalContext
+import coil.request.CachePolicy
+import coil.request.ImageRequest
 import coil.compose.AsyncImage
 import kotlinx.coroutines.delay
 import java.io.File
@@ -140,9 +143,19 @@ fun InteractiveTurntableViewer(
                 )
         )
 
+        val context = LocalContext.current
+        val imageModel = remember(currentImagePath) {
+            ImageRequest.Builder(context)
+                .data(File(currentImagePath))
+                .crossfade(false)
+                .memoryCachePolicy(CachePolicy.ENABLED)
+                .diskCachePolicy(CachePolicy.ENABLED)
+                .build()
+        }
+
         // Imagen de la pieza con rotación interactiva y zoom
         AsyncImage(
-            model = File(currentImagePath),
+            model = imageModel,
             contentDescription = "Vista $currentLabel",
             modifier = Modifier
                 .fillMaxSize()
@@ -198,16 +211,18 @@ fun InteractiveTurntableViewer(
                 modifier = Modifier.padding(6.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                // Botón Auto-Giro
-                IconButton(
-                    onClick = { isAutoRotating = !isAutoRotating },
-                    modifier = Modifier.size(40.dp)
-                ) {
-                    Icon(
-                        imageVector = if (isAutoRotating) Icons.Default.Pause else Icons.Default.PlayArrow,
-                        contentDescription = if (isAutoRotating) "Pausar Giro" else "Auto Giro 360°",
-                        tint = if (isAutoRotating) MaterialTheme.colorScheme.primary else Color.White
-                    )
+                // Botón Auto-Giro (disponible si hay 2 o más fotos multivista)
+                if (totalImages > 1) {
+                    IconButton(
+                        onClick = { isAutoRotating = !isAutoRotating },
+                        modifier = Modifier.size(40.dp)
+                    ) {
+                        Icon(
+                            imageVector = if (isAutoRotating) Icons.Default.Pause else Icons.Default.PlayArrow,
+                            contentDescription = if (isAutoRotating) "Pausar Giro" else "Auto Giro 360°",
+                            tint = if (isAutoRotating) MaterialTheme.colorScheme.primary else Color.White
+                        )
+                    }
                 }
 
                 // Botón Reset Zoom y Ángulo

@@ -133,9 +133,9 @@ object CatalogZipExporter {
             ========================================================================
 
             Equipo de Desarrollo y Digitalización:
-            - Daniel Rodriguez (Desarrollo & Arquitectura)
-            - Patricia Rosales (Diseño GLAM & Estándares de Metadatos)
-            - Yariana Orozco (Digitalización & Curaduría Patrimonial)
+            - Daniel Rodríguez
+            - Patricia Rosales
+            - Yariana Orozco
 
             Total de bienes patrimoniales digitalizados: ${pieces.size}
             - Obras bidimensionales (Pinturas / Documentos): ${pieces.count { it.type == ArtPieceType.TWO_DIMENSIONAL }}
