@@ -56,6 +56,14 @@ En Venezuela y en gran parte de América Latina, las instituciones **GLAM** (*Ga
 
 Combina visión por computadora con inteligencia artificial en el dispositivo (Edge AI), modelado tridimensional, reconciliación ontológica y comunicación directa con la API de MediaWiki para cerrar la brecha entre el almacenamiento físico y el conocimiento libre mundial.
 
+<div align="center">
+  <img src="docs/screenshots/catalog_view.png" width="31%" alt="Catálogo GLAMScanner" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+  &nbsp;
+  <img src="docs/screenshots/explore_view.png" width="31%" alt="Explorador de Repositorios" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+  &nbsp;
+  <img src="docs/screenshots/upload_dialog.png" width="31%" alt="Subida Directa a Wikimedia" style="border-radius: 14px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);" />
+</div>
+
 ---
 
 ## 3. Funcionalidades Principales (Funcionalidad y Diseño)
@@ -89,6 +97,17 @@ Combina visión por computadora con inteligencia artificial en el dispositivo (E
 ### 🌐 7. Explorador de Repositorios Abiertos
 * Integración viva con la API de Acceso Abierto de **The Metropolitan Museum of Art (The Met)** y **Wikimedia Commons**.
 * Protección inteligente contra descargas duplicadas para piezas ya catalogadas localmente.
+
+### 🌟 8. Tour Interactivo con Spotlight (Coach Marks en Vivo)
+* **Guía interactiva sobre la interfaz real:** Atenuación de pantalla con halo de luz pulsante recortado directamente sobre los botones y pestañas para aprender haciendo.
+* **Recorrido integral en 8 pasos:** Guía paso a paso a través de Catálogo, Fichas y visores, Cédulas QR, Borrado de obras de muestra, Configuración de bot Wikimedia, Pestaña Explorar, Escáner QR de sala, Digitalización 2D/3D a 45°, Exportación ZIP y Biblioteca de Ayuda.
+* **Doble interacción:** El usuario puede avanzar con botones en una tarjeta flotante inteligente o tocando directamente el botón iluminado en la pantalla.
+
+### 📚 9. Biblioteca de Ayuda & FAQ Integrada
+* **Centro de conocimiento técnico para curadores:** Consultas directas dentro de la app sobre la regla de los 45° en fotogrametría, iluminación difusa sin reflejos, configuración de Bot Passwords de Wikimedia y gestión del catálogo.
+
+### 🚀 10. Actualizador Automático en la App (*In-App Updater*)
+* **Detección continua de versiones:** Consulta la API de GitHub Releases para notificar al usuario sobre nuevas mejoras y permitir la descarga directa del APK firmado.
 
 ---
 
@@ -150,7 +169,7 @@ flowchart TD
 Para facilitar la evaluación del jurado, el archivo ejecutable (`.apk`) está disponible para descarga directa sin necesidad de compilar código.
 
 ### Pasos para Instalar en un Teléfono Android:
-1. Descarga el archivo **`app-debug.apk`** desde la sección de [Releases de GitHub](https://github.com/danny797/GLAMScanner/releases) o desde el enlace de materiales adicionales.
+1. Descarga el archivo **`app-release.apk`** (recomendado, versión Release firmada y optimizada) o `app-debug.apk` desde la sección de [Releases de GitHub](https://github.com/danny797/GLAMScanner/releases/latest).
 2. Abre el archivo descargado en tu teléfono móvil.
 3. Si el sistema muestra el aviso: **«Por motivos de seguridad, tu teléfono no tiene permitido instalar apps desconocidas de esta fuente»**:
    * Toca en **Configuración / Ajustes**.
@@ -205,10 +224,8 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 ## 8. Enlaces y Materiales Adicionales
 
-* 🎯 **Centro de Organización del Proyecto en Notion:**  
-  [Ver Espacio de Trabajo GLAMScanner en Notion](https://app.notion.com/p/426c332eb2d18193a701f6ad72370b00?pvs=204)
-* 📦 **Descarga Directa del APK:**  
-  [Descargar GLAMScanner v1.0 (APK)](https://github.com/danny797/GLAMScanner/releases)
+* 📦 **Descarga Directa del APK (Release Oficial v1.2.0):**  
+  [Descargar GLAMScanner APK Release](https://github.com/danny797/GLAMScanner/releases/latest)
 * 📑 **Bases del Reto 6 CLISI CoAfina:**  
   *«Del cajón del museo a los datos abiertos»*
 
