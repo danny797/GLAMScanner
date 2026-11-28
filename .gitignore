@@ -1,0 +1,30 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+
+# Local configuration & sensitive credentials
+local.properties
+*Wikimedia*.txt
+*Contraseña*.txt
+*password*.txt
+*secret*.txt
+
+# Keystore files
+*.jks
+*.keystore
+
+# Gradle & Build caches
+.gradle/
+**/build/
+build/
+.kotlin/
+**/captures/
+
+# IDE & OS files
+.idea/
+*.iml
+.DS_Store
+**/.DS_Store
+.externalNativeBuild
+.cxx

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Corchetes de Visor de Escáner (Ocre Tostado / Dorado) -->
+    <!-- Superior Izquierdo -->
+    <path
+        android:strokeColor="#B07D3A"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M27,37 L27,29 C27,27.9 27.9,27 29,27 L37,27" />
+
+    <!-- Superior Derecho -->
+    <path
+        android:strokeColor="#B07D3A"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M71,27 L79,27 C80.1,27 81,27.9 81,29 L81,37" />
+
+    <!-- Inferior Izquierdo -->
+    <path
+        android:strokeColor="#B07D3A"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M27,71 L27,79 C27,80.1 27.9,81 29,81 L37,81" />
+
+    <!-- Inferior Derecho -->
+    <path
+        android:strokeColor="#B07D3A"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000"
+        android:pathData="M71,81 L79,81 C80.1,81 81,80.1 81,79 L81,71" />
+
+    <!-- Silueta de Museo Clásico (Piedra Caliza #F7F5F0) -->
+    <!-- Frontón Triangular (Cúpula/Techo) -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M54,36.5 L73,45.5 L35,45.5 Z" />
+
+    <!-- Entablamento horizontal bajo el frontón -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M34,46.5 h40 v2 h-40 Z" />
+
+    <!-- 4 Columnas Neoclásicas -->
+    <!-- Columna 1 -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M37.5,49.5 h4.5 v16.5 h-4.5 Z" />
+
+    <!-- Columna 2 -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M46.8,49.5 h4.5 v16.5 h-4.5 Z" />
+
+    <!-- Columna 3 -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M56.7,49.5 h4.5 v16.5 h-4.5 Z" />
+
+    <!-- Columna 4 -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M66,49.5 h4.5 v16.5 h-4.5 Z" />
+
+    <!-- Escalón Superior del Estilóbato -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M35.5,67 h37 v2 h-37 Z" />
+
+    <!-- Base Inferior / Plinto -->
+    <path
+        android:fillColor="#F7F5F0"
+        android:pathData="M33,70 h42 v2.5 h-42 Z" />
+
+    <!-- Haz de Luz Láser de Escaneo Activo (Dorado Ocre Luminoso) -->
+    <path
+        android:strokeColor="#D4A359"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M29,58 L79,58" />
+
+</vector>
