@@ -218,9 +218,9 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 Proyecto desarrollado con orgullo para el **Hackathon CoAfina 2026**:
 
-* 💻 **Daniel Rodríguez**
-* 🎨 **Patricia Rosales**
-* 🏛️ **Yariana Orozco**
+*  **Daniel Rodríguez**
+*  **Patricia Rosales**
+*  **Yariana Orozco**
 
 ---
 
