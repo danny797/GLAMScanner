@@ -229,7 +229,8 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 * 📦 **Descarga Directa del APK (Release Oficial v1.2.1):**  
   [Descargar GLAMScanner APK Release](https://github.com/danny797/GLAMScanner/releases/latest)
-
+* 📊 **Diapositivas Oficiales de Presentación (Google Slides):**  
+  [Ver Presentación GLAMScanner en Google Slides](https://docs.google.com/presentation/d/1nEMk6f9Ox8lx0MC_mCe8VhTzc8uF9EoyNZ31CC2JjZQ/edit)
 
 ---
 
