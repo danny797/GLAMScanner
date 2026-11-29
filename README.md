@@ -23,9 +23,23 @@
 
 ---
 
-## 📱 ¡Pruébalo en Vivo! — Guía Rápida para el Jurado Evaluador
+## 🧭 Tabla de Contenidos
+- [📱 ¡Pruébalo en Vivo! (Guía Rápida para el usuario)](#-pruébalo-en-vivo--guía-rápida-de-uso)
+- [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
+- [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
+- [3. Funcionalidades Principales (Funcionalidad y Diseño)](#3-funcionalidades-principales-funcionalidad-y-diseño)
+- [4. Creatividad e Innovación](#4-creatividad-e-innovación)
+- [5. Arquitectura y Stack Tecnológico](#5-arquitectura-y-stack-tecnológico)
+- [6. Guía de Instalación del APK y Permisos para el Usuario](#6-guía-de-instalación-del-apk-y-permisos-para-el-usuario)
+- [7. Guía de Compilación para el Jurado Técnico (Android Studio)](#7-guía-de-compilación-para-el-jurado-técnico-android-studio)
+- [8. Equipo de Desarrollo](#8-equipo-de-desarrollo)
+- [9. Licencia](#9-licencia)
 
-> 💡 **Para el Jurado de CoAfina:** GLAMScanner es una solución 100% funcional y táctil lista para ser probada en cualquier teléfono Android. No requiere registros externos, configuraciones complejas ni servidores en la nube.
+---
+
+## 📱 ¡Pruébalo en Vivo! — Guía Rápida de uso
+
+> 💡 **Para el usuario:** GLAMScanner es una solución 100% funcional y táctil lista para ser probada en cualquier teléfono Android. No requiere registros externos, configuraciones complejas ni servidores en la nube.
 
 <div align="center">
 
@@ -79,21 +93,6 @@
 
 #### 8️⃣ 🌐 Explorador de Museos Abiertos (The Met & Wikimedia)
 * En la pestaña **Explorar**, busca obras patrimoniales en vivo desde repositorios abiertos mundiales e impórtalas a tu catálogo en modo solo lectura con un toque.
-
----
-
-## 🧭 Tabla de Contenidos
-- [📱 ¡Pruébalo en Vivo! (Guía Rápida para el Jurado)](#-pruébalo-en-vivo--guía-rápida-para-el-jurado-evaluador)
-- [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
-- [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
-- [3. Funcionalidades Principales (Funcionalidad y Diseño)](#3-funcionalidades-principales-funcionalidad-y-diseño)
-- [4. Creatividad e Innovación](#4-creatividad-e-innovación)
-- [5. Arquitectura y Stack Tecnológico](#5-arquitectura-y-stack-tecnológico)
-- [6. Guía de Instalación del APK y Permisos para el Usuario](#6-guía-de-instalación-del-apk-y-permisos-para-el-usuario)
-- [7. Guía de Compilación para el Jurado Técnico (Android Studio)](#7-guía-de-compilación-para-el-jurado-técnico-android-studio)
-- [8. Enlaces y Materiales Adicionales](#8-enlaces-y-materiales-adicionales)
-- [9. Equipo de Desarrollo](#9-equipo-de-desarrollo)
-- [10. Licencia](#10-licencia)
 
 ---
 
@@ -285,16 +284,7 @@ El instalador generado se ubicará en `GLAMScanner/app/build/outputs/apk/debug/a
 
 ---
 
-## 8. Enlaces y Materiales Adicionales
-
-* 📦 **Descarga Directa del APK (Release Oficial v1.2.1):**  
-  [Descargar GLAMScanner APK Release](https://github.com/danny797/GLAMScanner/releases/latest)
-* 📊 **Diapositivas Oficiales de Presentación (Google Slides):**  
-  [Ver Presentación GLAMScanner en Google Slides](https://docs.google.com/presentation/d/1nEMk6f9Ox8lx0MC_mCe8VhTzc8uF9EoyNZ31CC2JjZQ/edit)
-
----
-
-## 9. Equipo de Desarrollo
+## 8. Equipo de Desarrollo
 
 Proyecto desarrollado para el **Hackathon CoAfina 2026** por:
 
@@ -304,6 +294,6 @@ Proyecto desarrollado para el **Hackathon CoAfina 2026** por:
 
 ---
 
-## 10. Licencia
+## 9. Licencia
 
 Este proyecto y toda su documentación están licenciados bajo la licencia pública **[Creative Commons Attribution 4.0 International (CC-BY 4.0)](LICENSE)**. Eres libre de compartir, copiar, distribuir y adaptar la obra para cualquier propósito, incluso comercial, siempre que reconozcas los créditos correspondientes a los autores originales.
