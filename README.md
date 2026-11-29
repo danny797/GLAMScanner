@@ -24,7 +24,7 @@
 ---
 
 ## Tabla de Contenidos
-- [¡Pruébalo en Vivo! - Guía Rápida de uso](#pruébalo-en-vivo--guía-rápida-de-uso)
+- [Pruébalo en Vivo — Guía Rápida de uso](#pruébalo-en-vivo--guía-rápida-de-uso)
 - [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
 - [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
 - [3. Funcionalidades Principales (Funcionalidad y Diseño)](#3-funcionalidades-principales-funcionalidad-y-diseño)
@@ -46,7 +46,8 @@
 ### Descarga Directa del Instalador (Release Oficial v1.2.1)
 [![Descargar APK](https://img.shields.io/badge/Descargar%20APK%20Release-v1.2.1%20(22.5%20MB)-22C55E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/danny797/GLAMScanner/releases/latest/download/app-release.apk)
 
-*Compilado optimizado y firmado para producción, compatible con Android 8.0 / API 26 o superior.*
+*Compilado optimizado y firmado para producción, compatible con Android 8.0 / API 26 o superior.*  
+📖 *¿Primera vez instalando un APK? Consulta los [pasos de instalación y permisos en Android](#6-guía-de-instalación-del-apk-y-permisos-para-el-usuario).*
 
 </div>
 
@@ -228,7 +229,7 @@ flowchart TD
 
 ## 6. Guía de Instalación del APK y Permisos para el Usuario
 
-Para facilitar la evaluación del jurado, el archivo ejecutable (`.apk`) está disponible para descarga directa sin necesidad de compilar código.
+Para facilitar la prueba e instalación por parte de cualquier usuario o evaluador, el archivo ejecutable (`.apk`) está disponible para descarga directa sin necesidad de compilar código. *(Una vez instalado, puedes seguir la [Guía Rápida de Uso](#pruébalo-en-vivo--guía-rápida-de-uso) al inicio de este documento para probar el flujo de digitalización y publicación).*
 
 ### Pasos para Instalar en un Teléfono Android:
 1. Descarga el archivo **`app-release.apk`** (recomendado, versión Release firmada y optimizada) o `app-debug.apk` desde la sección de [Releases de GitHub](https://github.com/danny797/GLAMScanner/releases/latest).
