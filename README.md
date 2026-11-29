@@ -16,7 +16,7 @@
 ---
 
 ### Video Demostrativo Oficial (YouTube)
-> 🔗 **Enlace al Video:** *(Enlace disponible aquí próximamente — [Ver en YouTube](#))*  
+> **Enlace al Video:** *(Enlace disponible aquí próximamente — [Ver en YouTube](#))*  
 > *Duración: ~ 5 minutos • Licencia: Creative Commons Attribution (CC-BY 4.0) • Audio explicativo y demostración en vivo.*
 
 </div>
@@ -24,26 +24,26 @@
 ---
 
 ## Tabla de Contenidos
-- [¡Pruébalo en Vivo! (Guía Rápida para el usuario)](#-pruébalo-en-vivo--guía-rápida-de-uso)
+- [¡Pruébalo en Vivo! - Guía Rápida de uso](#pruébalo-en-vivo--guía-rápida-de-uso)
 - [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
 - [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
 - [3. Funcionalidades Principales (Funcionalidad y Diseño)](#3-funcionalidades-principales-funcionalidad-y-diseño)
 - [4. Creatividad e Innovación](#4-creatividad-e-innovación)
 - [5. Arquitectura y Stack Tecnológico](#5-arquitectura-y-stack-tecnológico)
 - [6. Guía de Instalación del APK y Permisos para el Usuario](#6-guía-de-instalación-del-apk-y-permisos-para-el-usuario)
-- [7. Guía de Compilación para el Jurado Técnico (Android Studio)](#7-guía-de-compilación-para-el-jurado-técnico-android-studio)
+- [7. Guía de Compilación (Android Studio)](#7-guía-de-compilación-android-studio)
 - [8. Equipo de Desarrollo](#8-equipo-de-desarrollo)
 - [9. Licencia](#9-licencia)
 
 ---
 
-## ¡Pruébalo en Vivo! — Guía Rápida de uso
+## Pruébalo en Vivo — Guía Rápida de uso
 
-> 💡 **Para el usuario:** GLAMScanner es una solución 100% funcional y táctil lista para ser probada en cualquier teléfono Android. No requiere registros externos, configuraciones complejas ni servidores en la nube.
+> **Para el usuario:** GLAMScanner es una solución 100% funcional y táctil lista para ser probada en cualquier teléfono Android. No requiere registros externos, configuraciones complejas ni servidores en la nube.
 
 <div align="center">
 
-### ⬇️ Descarga Directa del Instalador (Release Oficial v1.2.1)
+### Descarga Directa del Instalador (Release Oficial v1.2.1)
 [![Descargar APK](https://img.shields.io/badge/Descargar%20APK%20Release-v1.2.1%20(22.5%20MB)-22C55E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/danny797/GLAMScanner/releases/latest/download/app-release.apk)
 
 *Compilado optimizado y firmado para producción, compatible con Android 8.0 / API 26 o superior.*
@@ -241,7 +241,7 @@ Para facilitar la evaluación del jurado, el archivo ejecutable (`.apk`) está d
 
 ---
 
-### 🛡️ Transparencia de Permisos Solicitados:
+### Transparencia de Permisos Solicitados:
 GLAMScanner fue construida bajo el principio de **privilegios mínimos** (*Least Privilege*):
 
 | Permiso | Finalidad Exclusiva en GLAMScanner |
@@ -252,7 +252,7 @@ GLAMScanner fue construida bajo el principio de **privilegios mínimos** (*Least
 
 ---
 
-## 7. Guía de Compilación para el Jurado Técnico (Android Studio)
+## 7. Guía de Compilación (Android Studio)
 
 Si deseas inspeccionar la arquitectura, revisar las pruebas unitarias o compilar la aplicación en tu propio entorno:
 
