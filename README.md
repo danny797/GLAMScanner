@@ -23,7 +23,67 @@
 
 ---
 
+## 📱 ¡Pruébalo en Vivo! — Guía Rápida para el Jurado Evaluador
+
+> 💡 **Para el Jurado de CoAfina:** GLAMScanner es una solución 100% funcional y táctil lista para ser probada en cualquier teléfono Android. No requiere registros externos, configuraciones complejas ni servidores en la nube.
+
+<div align="center">
+
+### ⬇️ Descarga Directa del Instalador (Release Oficial v1.2.1)
+[![Descargar APK](https://img.shields.io/badge/Descargar%20APK%20Release-v1.2.1%20(22.5%20MB)-22C55E?style=for-the-badge&logo=android&logoColor=white)](https://github.com/danny797/GLAMScanner/releases/latest/download/app-release.apk)
+
+*Compilado optimizado y firmado para producción, compatible con Android 8.0 / API 26 o superior.*
+
+</div>
+
+---
+
+### 🚀 El Flujo Central de GLAMScanner: Del Cajón a los Datos Abiertos en 3 Pasos
+*(El objetivo principal del Reto 6: digitalizar, fichar y publicar con un solo toque)*
+
+#### 1️⃣ Escanear y Capturar (Pestaña «Digitalizar»)
+* **Lienzos y Documentos (2D):** Abre la cámara documental y enfoca cualquier cuadro o documento. El algoritmo detecta automáticamente los cuatro vértices del marco, corrige la perspectiva trapezoidal y elimina sombras de sala.
+* **Esculturas y Cerámicas (360°):** Activa el estudio multivista. El sensor de nivel en pantalla te asiste para mantener constante la inclinación de la regla de los 45° mientras registras la secuencia orbital de ángulos.
+
+#### 2️⃣ Fichar con Ontología Semántica (Wikidata)
+* La app estructura el expediente técnico museográfico oficial (Título, Autor/Cultura, Datación, Técnica, Dimensiones, Institución custodia y Licencia abierta).
+* **Reconciliación con Wikidata:** Vincula la pieza con identificadores universales (`Qxxxxxxx`), transformando una simple foto en conocimiento libre enlazado con la red semántica mundial.
+
+#### 3️⃣ Publicar en Wikimedia Commons con 1 Toque (¡La Magia!)
+* Toca el botón de **Subir a Wikimedia** (ícono de nube en cualquier tarjeta o en la edición).
+* La app se comunica directamente con la API REST de MediaWiki mediante tu Bot Password. Genera en tiempo real la plantilla oficial **`{{Artwork}}`** con metadatos estructurados y categorías libres (`[[Category:Art of Venezuela]]`, etc.), publicando el archivo sin intermediarios.
+* **¿Quieres ver el código antes de subir?** Toca el botón de wikitexto **`</>`** en cualquier obra para inspeccionar el Wikitexto estructurado generado al vuelo.
+* **¿Estás en un depósito sin internet?** Ve a la pestaña **Exportar** y descarga el expediente institucional completo en un paquete **ZIP** (imágenes originales + CSV + JSON de metadatos).
+
+---
+
+### 🎮 Otras Experiencias Interactivas para Jugar en la App
+
+#### 4️⃣ 🔄 Explora la Fotografía 360° Multivista (Sin mallas sintéticas)
+* En el Catálogo, toca la obra **«Estatua del Atleta Victorioso»**.
+* En lugar de modelos 3D sintéticos o polígonos deformados, GLAMScanner adopta el estándar de museos virtuales: **secuencia fotográfica orbital real en alta definición**.
+* **Arrastra tu dedo horizontalmente** para rotar la escultura con suavidad en 360°, **pellizca con dos dedos** para hacer zoom en la pátina del bronce y toca **Play ▶️** para activar el giro continuo sobre el pedestal de museo.
+
+#### 5️⃣ 🏛️ Genera una Cédula de Sala con Código QR
+* En cualquier obra del catálogo, toca el botón con el ícono de **Código QR**.
+* Se genera al instante una etiqueta museográfica formal para sala física con el logo institucional y un código QR que lleva a los visitantes directo al expediente abierto.
+
+#### 6️⃣ ⚙️ Ajustes Institucionales, Tutorial de Bot y Actualizador
+* Toca el ícono de **Ajustes** ⚙️ en la esquina superior derecha:
+  * **Valores Predeterminados:** Configura tu museo custodio, procedencia y licencia por defecto para que se autocompleten en cada nuevo escaneo.
+  * **Tutorial de Bot Token:** Toca *"¿Cómo crear tu contraseña de Bot?"* para ver la guía ilustrada paso a paso que enseña a cualquier curador a obtener sus credenciales seguras de Wikimedia en 1 minuto.
+  * **In-App Updater:** Toca *"Comprobar actualizaciones"* para ver cómo la app se comunica en vivo con la API de GitHub Releases y detecta nuevas versiones.
+
+#### 7️⃣ 🌟 Tour Interactivo Spotlight (Coach Marks)
+* Al abrir la app (o desde Ajustes $\rightarrow$ *"Ver Tour"*), un halo de luz pulsante recorta e ilumina los botones reales en pantalla para aprender haciendo.
+
+#### 8️⃣ 🌐 Explorador de Museos Abiertos (The Met & Wikimedia)
+* En la pestaña **Explorar**, busca obras patrimoniales en vivo desde repositorios abiertos mundiales e impórtalas a tu catálogo en modo solo lectura con un toque.
+
+---
+
 ## 🧭 Tabla de Contenidos
+- [📱 ¡Pruébalo en Vivo! (Guía Rápida para el Jurado)](#-pruébalo-en-vivo--guía-rápida-para-el-jurado-evaluador)
 - [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
 - [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
 - [3. Funcionalidades Principales (Funcionalidad y Diseño)](#3-funcionalidades-principales-funcionalidad-y-diseño)
