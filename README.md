@@ -9,15 +9,19 @@
 
 
 [![Hackathon](https://img.shields.io/badge/CoAfina%202026-Reto%206%20CLISI-1B4965?style=for-the-badge&logo=wikimedia-commons&logoColor=white)](https://laconga.redclara.net/hackathon/#about)
+[![YouTube Video](https://img.shields.io/badge/YouTube-Video%20Demo-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/YGx8itwfh7o)
 [![Android](https://img.shields.io/badge/Android-14%2B%20(API%2026%2B)-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.android.com)
 [![Jetpack Compose](https://img.shields.io/badge/Jetpack%20Compose-Material%203-4285F4?style=for-the-badge&logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![Licencia](https://img.shields.io/badge/Licencia-CC--BY%204.0-B07D3A?style=for-the-badge&logo=creative-commons&logoColor=white)](LICENSE)
 
 ---
 
-### Video Demostrativo Oficial (YouTube)
-> **Enlace al Video:** *(Enlace disponible aquí próximamente — [Ver en YouTube](#))*  
-> *Duración: ~ 5 minutos • Licencia: Creative Commons Attribution (CC-BY 4.0) • Audio explicativo y demostración en vivo.*
+### 🎬 Video Demostrativo Oficial (YouTube)
+
+[![Ver Video Demostrativo en YouTube](docs/youtube_thumbnail.png)](https://youtu.be/YGx8itwfh7o)
+
+> 📺 **Enlace directo:** [https://youtu.be/YGx8itwfh7o](https://youtu.be/YGx8itwfh7o)  
+> *Duración: 5:00 min • Licencia: Creative Commons Attribution (CC-BY 4.0) • Demostración en vivo en dispositivo Android, arquitectura y sustentación del proyecto.*
 
 </div>
 
