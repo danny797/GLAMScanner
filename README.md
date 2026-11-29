@@ -15,7 +15,7 @@
 
 ---
 
-### 🎥 Video Demostrativo Oficial (YouTube)
+### Video Demostrativo Oficial (YouTube)
 > 🔗 **Enlace al Video:** *(Enlace disponible aquí próximamente — [Ver en YouTube](#))*  
 > *Duración: ~ 5 minutos • Licencia: Creative Commons Attribution (CC-BY 4.0) • Audio explicativo y demostración en vivo.*
 
@@ -23,7 +23,7 @@
 
 ---
 
-## 🧭 Tabla de Contenidos
+## Tabla de Contenidos
 - [📱 ¡Pruébalo en Vivo! (Guía Rápida para el usuario)](#-pruébalo-en-vivo--guía-rápida-de-uso)
 - [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
 - [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
@@ -37,7 +37,7 @@
 
 ---
 
-## 📱 ¡Pruébalo en Vivo! — Guía Rápida de uso
+## ¡Pruébalo en Vivo! — Guía Rápida de uso
 
 > 💡 **Para el usuario:** GLAMScanner es una solución 100% funcional y táctil lista para ser probada en cualquier teléfono Android. No requiere registros externos, configuraciones complejas ni servidores en la nube.
 
