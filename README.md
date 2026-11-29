@@ -52,7 +52,7 @@
 
 ---
 
-### 🚀 El Flujo Central de GLAMScanner: Del Cajón a los Datos Abiertos en 3 Pasos
+### El Flujo Central de GLAMScanner: Del Cajón a los Datos Abiertos en 3 Pasos
 *(El objetivo principal del Reto 6: digitalizar, fichar y publicar con un solo toque)*
 
 #### 1️⃣ Escanear y Capturar (Pestaña «Digitalizar»)
@@ -71,27 +71,27 @@
 
 ---
 
-### 🎮 Otras Experiencias Interactivas para Jugar en la App
+### Otras Experiencias Interactivas para Jugar en la App
 
-#### 4️⃣ 🔄 Explora la Fotografía 360° Multivista (Sin mallas sintéticas)
+#### 4️⃣ Explora la Fotografía 360° Multivista (Sin mallas sintéticas)
 * En el Catálogo, toca la obra **«Estatua del Atleta Victorioso»**.
 * En lugar de modelos 3D sintéticos o polígonos deformados, GLAMScanner adopta el estándar de museos virtuales: **secuencia fotográfica orbital real en alta definición**.
 * **Arrastra tu dedo horizontalmente** para rotar la escultura con suavidad en 360°, **pellizca con dos dedos** para hacer zoom en la pátina del bronce y toca **Play ▶️** para activar el giro continuo sobre el pedestal de museo.
 
-#### 5️⃣ 🏛️ Genera una Cédula de Sala con Código QR
+#### 5️⃣ Genera una Cédula de Sala con Código QR
 * En cualquier obra del catálogo, toca el botón con el ícono de **Código QR**.
 * Se genera al instante una etiqueta museográfica formal para sala física con el logo institucional y un código QR que lleva a los visitantes directo al expediente abierto.
 
-#### 6️⃣ ⚙️ Ajustes Institucionales, Tutorial de Bot y Actualizador
+#### 6️⃣ Ajustes Institucionales, Tutorial de Bot y Actualizador
 * Toca el ícono de **Ajustes** ⚙️ en la esquina superior derecha:
   * **Valores Predeterminados:** Configura tu museo custodio, procedencia y licencia por defecto para que se autocompleten en cada nuevo escaneo.
   * **Tutorial de Bot Token:** Toca *"¿Cómo crear tu contraseña de Bot?"* para ver la guía ilustrada paso a paso que enseña a cualquier curador a obtener sus credenciales seguras de Wikimedia en 1 minuto.
   * **In-App Updater:** Toca *"Comprobar actualizaciones"* para ver cómo la app se comunica en vivo con la API de GitHub Releases y detecta nuevas versiones.
 
-#### 7️⃣ 🌟 Tour Interactivo Spotlight (Coach Marks)
+#### 7️⃣ Tour Interactivo Spotlight
 * Al abrir la app (o desde Ajustes $\rightarrow$ *"Ver Tour"*), un halo de luz pulsante recorta e ilumina los botones reales en pantalla para aprender haciendo.
 
-#### 8️⃣ 🌐 Explorador de Museos Abiertos (The Met & Wikimedia)
+#### 8️⃣ Explorador de Museos Abiertos (The Met & Wikimedia)
 * En la pestaña **Explorar**, busca obras patrimoniales en vivo desde repositorios abiertos mundiales e impórtalas a tu catálogo en modo solo lectura con un toque.
 
 ---
@@ -130,45 +130,45 @@ Combina escaneo documental de alta precisión, fotografía interactiva 360° (mu
 
 ## 3. Funcionalidades Principales (Funcionalidad y Diseño)
 
-### 📸 1. Digitalización 2D Inteligente (Lienzos, Documentos y Planos)
+### 1. Digitalización 2D Inteligente (Lienzos, Documentos y Planos)
 * **Detección Automática de Bordes:** Reconocimiento de los cuatro vértices del marco o documento mediante **Google ML Kit Document Scanner**.
 * **Corrección de Perspectiva y Sombras:** Enderezamiento trapezoidal automático y eliminación de brillos o sombras generadas por la iluminación de sala.
 * **Procesamiento Local Seguro:** Todo el escaneo se procesa en el dispositivo sin enviar imágenes preliminares a servidores externos.
 
-### 🔄 2. Preservación 3D y Fotogrametría (Esculturas, Cerámicas y Arqueología)
+### 2. Preservación 3D y Fotogrametría (Esculturas, Cerámicas y Arqueología)
 * **Captura Multivista 360°:** Flujo guiado para fotografiar objetos tridimensionales desde múltiples ángulos orbitales.
 * **Visor 3D Interactivo Integrado:** Renderizado interactivo en tiempo real de modelos 3D (`.glb` / `.gltf`) con rotación táctil libre, zoom orbital e inspección de relieves.
 
-### 🏛️ 3. Ficha Museográfica Estructurada y Metadatos Dublin Core
+### 3. Ficha Museográfica Estructurada y Metadatos Dublin Core
 * Catalogación estandarizada: Título, Autor/Cultura, Datación/Época, Categoría patrimonial, Lugar de procedencia/Yacimiento, Técnica/Materiales, Dimensiones y Licenciamiento.
 * **Clasificación Heurística Inteligente:** Motor de reconocimiento automático de técnicas y categorías (Cerámica, Escultura, Pintura, Orfebrería, Fotografía Histórica, Vitral, etc.).
 * **Reconciliación con Wikidata:** Vinculación directa con IDs semánticos de la ontología global (`Qxxxxxxx`).
 
-### 🌐 4. Publicación Directa en Wikimedia Commons (API MediaWiki)
+### 4. Publicación Directa en Wikimedia Commons (API MediaWiki)
 * **Conexión API Nativa:** Carga de archivos mediante la API REST de Wikimedia Commons utilizando el protocolo oficial seguro de **Bot Password**.
 * **Generación Automática de Wikitexto Estructurado:** Genera plantillas oficiales `{{Artwork}}` e `{{Information}}` con metadatos completos, licencias Creative Commons / Dominio Público y categorización semántica (`[[Category:Art of Venezuela]]`, etc.).
 * **Actualización Incremental:** Permite actualizar únicamente los metadatos de una obra ya sincronizada sin necesidad de volver a subir el archivo gráfico.
 
-### 📦 5. Exportación Abierta y Preservación Local (*Offline-First*)
+### 5. Exportación Abierta y Preservación Local (*Offline-First*)
 * **Expedientes ZIP Completos:** Descarga de archivos comprimidos con imágenes en máxima resolución, fichas técnicas en `JSON` y metadatos tabulares en `CSV` compatibles con sistemas de gestión museística.
 * **Cédulas Físicas con QR:** Generación de etiquetas imprimibles para salas de museo con código QR que enlaza al expediente digital de la obra.
 
-### 🔘 6. Modo Visitante (Escaneo Ultrarrápido de Cédulas QR)
+### 6. Modo Visitante (Escaneo Ultrarrápido de Cédulas QR)
 * Botón central destacado en la barra de navegación que activa **Google Play Services Code Scanner** para leer cédulas en sala sin solicitar permisos invasivos de cámara, desplegando el expediente completo de la pieza y su modelo 3D.
 
-### 🌐 7. Explorador de Repositorios Abiertos
+### 7. Explorador de Repositorios Abiertos
 * Integración viva con la API de Acceso Abierto de **The Metropolitan Museum of Art (The Met)** y **Wikimedia Commons**.
 * Protección inteligente contra descargas duplicadas para piezas ya catalogadas localmente.
 
-### 🌟 8. Tour Interactivo con Spotlight (Coach Marks en Vivo)
+### 8. Tour Interactivo con Spotlight (Coach Marks en Vivo)
 * **Guía interactiva sobre la interfaz real:** Atenuación de pantalla con halo de luz pulsante recortado directamente sobre los botones y pestañas para aprender haciendo.
 * **Recorrido integral en 8 pasos:** Guía paso a paso a través de Catálogo, Fichas y visores, Cédulas QR, Borrado de obras de muestra, Configuración de bot Wikimedia, Pestaña Explorar, Escáner QR de sala, Digitalización 2D/3D a 45°, Exportación ZIP y Biblioteca de Ayuda.
 * **Doble interacción:** El usuario puede avanzar con botones en una tarjeta flotante inteligente o tocando directamente el botón iluminado en la pantalla.
 
-### 📚 9. Biblioteca de Ayuda & FAQ Integrada
+### 9. Biblioteca de Ayuda & FAQ Integrada
 * **Centro de conocimiento técnico para curadores:** Consultas directas dentro de la app sobre la regla de los 45° en fotogrametría, iluminación difusa sin reflejos, configuración de Bot Passwords de Wikimedia y gestión del catálogo.
 
-### 🚀 10. Actualizador Automático en la App (*In-App Updater*)
+### 10. Actualizador Automático en la App (*In-App Updater*)
 * **Detección continua de versiones:** Consulta la API de GitHub Releases para notificar al usuario sobre nuevas mejoras y permitir la descarga directa del APK firmado.
 
 ---
@@ -246,9 +246,9 @@ GLAMScanner fue construida bajo el principio de **privilegios mínimos** (*Least
 
 | Permiso | Finalidad Exclusiva en GLAMScanner |
 | :--- | :--- |
-| 📷 `CAMERA` | Requerido exclusivamente para la captura de obras en sala, el flujo de digitalización 360° y la lectura de códigos QR. |
-| 🖼️ `READ_MEDIA_IMAGES` / Almacenamiento | Permite importar fotografías de obras desde la galería del museo y exportar los expedientes ZIP generados. |
-| 🌐 `INTERNET` | Requerido únicamente para la subida de fichas a Wikimedia Commons y la consulta en vivo de repositorios abiertos. La app funciona 100% offline para escaneo y catalogación local. |
+| `CAMERA` | Requerido exclusivamente para la captura de obras en sala, el flujo de digitalización 360° y la lectura de códigos QR. |
+| `READ_MEDIA_IMAGES` / Almacenamiento | Permite importar fotografías de obras desde la galería del museo y exportar los expedientes ZIP generados. |
+| `INTERNET` | Requerido únicamente para la subida de fichas a Wikimedia Commons y la consulta en vivo de repositorios abiertos. La app funciona 100% offline para escaneo y catalogación local. |
 
 ---
 
