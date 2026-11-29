@@ -67,7 +67,7 @@
 * Toca el botón de **Subir a Wikimedia** (ícono de nube en cualquier tarjeta o en la edición).
 * La app se comunica directamente con la API REST de MediaWiki mediante tu Bot Password. Genera en tiempo real la plantilla oficial **`{{Artwork}}`** con metadatos estructurados y categorías libres (`[[Category:Art of Venezuela]]`, etc.), publicando el archivo sin intermediarios.
 * **¿Quieres ver el código antes de subir?** Toca el botón de wikitexto **`</>`** en cualquier obra para inspeccionar el Wikitexto estructurado generado al vuelo.
-* **¿Estás en un depósito sin internet?** Ve a la pestaña **Exportar** y descarga el expediente institucional completo en un paquete **ZIP** (imágenes originales + CSV + JSON de metadatos).
+* **¿Estás en un depósito sin internet?** Puedes sincronizar en cualquier momento o ir a la pestaña **Exportar** y descarga el expediente institucional completo en un paquete **ZIP** (imágenes originales + CSV + JSON de metadatos).
 
 ---
 
