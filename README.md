@@ -24,7 +24,7 @@
 ---
 
 ## Tabla de Contenidos
-- [📱 ¡Pruébalo en Vivo! (Guía Rápida para el usuario)](#-pruébalo-en-vivo--guía-rápida-de-uso)
+- [¡Pruébalo en Vivo! (Guía Rápida para el usuario)](#-pruébalo-en-vivo--guía-rápida-de-uso)
 - [1. El Problema & Justificación (Acercamiento Solución)](#1-el-problema--justificación-acercamiento-solución)
 - [2. ¿Qué es GLAMScanner?](#2-qué-es-glamscanner)
 - [3. Funcionalidades Principales (Funcionalidad y Diseño)](#3-funcionalidades-principales-funcionalidad-y-diseño)
